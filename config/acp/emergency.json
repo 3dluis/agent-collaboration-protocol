@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "enabled": true,
+  "break_glass_enabled": false,
+  "risk_floors": {
+    "STANDARD_CHANGE": "LOW", "QUICK_FIX": "LOW", "BUG_FIX": "LOW",
+    "HOTFIX": "MEDIUM", "EMERGENCY_CHANGE": "HIGH", "SECURITY_PATCH": "HIGH",
+    "CONFIG_FIX": "MEDIUM", "DATA_FIX": "HIGH", "ROLLBACK": "HIGH"
+  },
+  "urgency_levels": ["LOW", "NORMAL", "HIGH", "URGENT", "CRITICAL"],
+  "required_critical_checks": ["diff", "unit", "security", "review", "qa", "rollback"],
+  "default_wait_for_approval": true
+}

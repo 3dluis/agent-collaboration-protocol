@@ -1,0 +1,1 @@
+"""Recoverable Git worktree snapshots."""

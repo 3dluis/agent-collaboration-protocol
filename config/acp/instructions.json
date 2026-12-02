@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "instruction_management": {
+    "enabled": true,
+    "cross_user": {"enabled": false, "grants": []},
+    "directives": {"enabled": true, "require_verified_authority": true},
+    "delivery": {"persistent": true, "offline_delivery": true, "require_acknowledgment": true},
+    "execution": {"execute_arbitrary_commands": false, "validate_effective_permissions": true},
+    "lifecycle": {"versioning_enabled": true, "revocation_enabled": true, "expiration_enabled": true}
+  }
+}

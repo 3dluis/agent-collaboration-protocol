@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP Agent Resource v1",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {"const": "acp.ai/v1"},
+    "kind": {"enum": ["Agent", "Subagent", "AgentTeam", "Skill", "Tool", "Command", "MCPServer", "MCPMethod", "Prompt", "Workflow", "Hook", "Rule", "Guardrail", "Model", "KnowledgeBase", "Dataset", "Evaluation", "AgentHarness", "Policy", "ProviderAdapter", "ResourceTemplate"]},
+    "metadata": {
+      "type": "object",
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$"},
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[A-Za-z0-9.-]+)?$"}
+      }
+    },
+    "spec": {"type": "object", "properties": {"dependencies": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

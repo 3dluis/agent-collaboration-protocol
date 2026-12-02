@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP Governance Decision v1",
+  "type": "object",
+  "required": ["decision_id", "requester_principal", "requester_session", "category", "scope", "risk", "context_hash", "eligible_principals", "absence_policy", "state", "revision"],
+  "properties": {
+    "decision_id": {"type": "string", "format": "uuid"},
+    "requester_principal": {"type": "string"},
+    "requester_session": {"type": "string"},
+    "category": {"type": "string"},
+    "scope": {"type": "string"},
+    "risk": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "context_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "eligible_principals": {"type": "array", "items": {"type": "string"}},
+    "absence_policy": {"type": "string"},
+    "state": {"enum": ["PENDING", "RESOLVED", "EXPIRED", "ESCALATED", "CANCELLED"]},
+    "revision": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": true
+}

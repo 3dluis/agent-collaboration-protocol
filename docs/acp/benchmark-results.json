@@ -1,0 +1,74 @@
+[
+  {
+    "simulated_agents": 2,
+    "messages": 2,
+    "delivered": 2,
+    "lost": 0,
+    "duplicate_ids": 0,
+    "elapsed_s": 0.0113,
+    "publish_p50_ms": 9.31,
+    "throughput_per_s": 176.41,
+    "max_rss_bytes": 23969792,
+    "storage_bytes": 7002
+  },
+  {
+    "simulated_agents": 5,
+    "messages": 5,
+    "delivered": 5,
+    "lost": 0,
+    "duplicate_ids": 0,
+    "elapsed_s": 0.0181,
+    "publish_p50_ms": 17.14,
+    "throughput_per_s": 276.26,
+    "max_rss_bytes": 24084480,
+    "storage_bytes": 17498
+  },
+  {
+    "simulated_agents": 10,
+    "messages": 10,
+    "delivered": 10,
+    "lost": 0,
+    "duplicate_ids": 0,
+    "elapsed_s": 0.0361,
+    "publish_p50_ms": 31.9,
+    "throughput_per_s": 277.23,
+    "max_rss_bytes": 24510464,
+    "storage_bytes": 34996
+  },
+  {
+    "simulated_agents": 25,
+    "messages": 25,
+    "delivered": 25,
+    "lost": 0,
+    "duplicate_ids": 0,
+    "elapsed_s": 0.0873,
+    "publish_p50_ms": 69.62,
+    "throughput_per_s": 286.31,
+    "max_rss_bytes": 25411584,
+    "storage_bytes": 87503
+  },
+  {
+    "simulated_agents": 50,
+    "messages": 50,
+    "delivered": 50,
+    "lost": 0,
+    "duplicate_ids": 0,
+    "elapsed_s": 0.1839,
+    "publish_p50_ms": 139.78,
+    "throughput_per_s": 271.96,
+    "max_rss_bytes": 27148288,
+    "storage_bytes": 175014
+  },
+  {
+    "simulated_agents": 100,
+    "messages": 100,
+    "delivered": 100,
+    "lost": 0,
+    "duplicate_ids": 0,
+    "elapsed_s": 0.3822,
+    "publish_p50_ms": 225.1,
+    "throughput_per_s": 261.63,
+    "max_rss_bytes": 29294592,
+    "storage_bytes": 350050
+  }
+]

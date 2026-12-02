@@ -1,0 +1,314 @@
+[
+  {
+    "section": "Fase 1. Análisis y diseño",
+    "path": "docs/acp/plan.md",
+    "start_line": 72,
+    "end_line": 74
+  },
+  {
+    "section": "Fase 2. Contratos y estructura",
+    "path": "docs/acp/plan.md",
+    "start_line": 75,
+    "end_line": 77
+  },
+  {
+    "section": "Fase 3. CLI y almacenamiento",
+    "path": "docs/acp/plan.md",
+    "start_line": 78,
+    "end_line": 80
+  },
+  {
+    "section": "Fase 4. Registro",
+    "path": "docs/acp/plan.md",
+    "start_line": 81,
+    "end_line": 83
+  },
+  {
+    "section": "Fase 5. Mensajería",
+    "path": "docs/acp/plan.md",
+    "start_line": 84,
+    "end_line": 86
+  },
+  {
+    "section": "Fase 6. Tareas",
+    "path": "docs/acp/plan.md",
+    "start_line": 87,
+    "end_line": 89
+  },
+  {
+    "section": "Fase 7. Reservas",
+    "path": "docs/acp/plan.md",
+    "start_line": 90,
+    "end_line": 92
+  },
+  {
+    "section": "Fase 8. Contexto y decisiones",
+    "path": "docs/acp/plan.md",
+    "start_line": 93,
+    "end_line": 95
+  },
+  {
+    "section": "Fase 9. Git",
+    "path": "docs/acp/plan.md",
+    "start_line": 96,
+    "end_line": 98
+  },
+  {
+    "section": "Fase 10. Revisión y conflictos",
+    "path": "docs/acp/plan.md",
+    "start_line": 99,
+    "end_line": 101
+  },
+  {
+    "section": "Fase 11. Recuperación",
+    "path": "docs/acp/plan.md",
+    "start_line": 102,
+    "end_line": 104
+  },
+  {
+    "section": "Fase 12. Watch y dashboard",
+    "path": "docs/acp/plan.md",
+    "start_line": 105,
+    "end_line": 107
+  },
+  {
+    "section": "Fase 13. Adaptadores",
+    "path": "docs/acp/plan.md",
+    "start_line": 108,
+    "end_line": 110
+  },
+  {
+    "section": "Fase 14. Seguridad y auditoría",
+    "path": "docs/acp/plan.md",
+    "start_line": 111,
+    "end_line": 113
+  },
+  {
+    "section": "Fase 15. Pruebas y benchmark",
+    "path": "docs/acp/plan.md",
+    "start_line": 114,
+    "end_line": 116
+  },
+  {
+    "section": "Fase 16. Documentación",
+    "path": "docs/acp/plan.md",
+    "start_line": 117,
+    "end_line": 119
+  },
+  {
+    "section": "Fase 17. Identidad y sesiones",
+    "path": "docs/acp/plan.md",
+    "start_line": 120,
+    "end_line": 122
+  },
+  {
+    "section": "Fase 18. ACCC aislamiento e intención",
+    "path": "docs/acp/plan.md",
+    "start_line": 123,
+    "end_line": 125
+  },
+  {
+    "section": "Fase 19. ACCC concurrencia",
+    "path": "docs/acp/plan.md",
+    "start_line": 126,
+    "end_line": 128
+  },
+  {
+    "section": "Fase 20. ACCC semántica y negociación",
+    "path": "docs/acp/plan.md",
+    "start_line": 129,
+    "end_line": 131
+  },
+  {
+    "section": "Fase 21. ACCC integración",
+    "path": "docs/acp/plan.md",
+    "start_line": 132,
+    "end_line": 134
+  },
+  {
+    "section": "Fase 22. ACCC recuperación y cumplimiento",
+    "path": "docs/acp/plan.md",
+    "start_line": 135,
+    "end_line": 137
+  },
+  {
+    "section": "Fase 23. Gobernanza: política y autoridad",
+    "path": "docs/acp/plan.md",
+    "start_line": 138,
+    "end_line": 140
+  },
+  {
+    "section": "Fase 24. Gobernanza: decisiones y delegación",
+    "path": "docs/acp/plan.md",
+    "start_line": 141,
+    "end_line": 143
+  },
+  {
+    "section": "Fase 25. Gobernanza: espera y escalamiento",
+    "path": "docs/acp/plan.md",
+    "start_line": 144,
+    "end_line": 146
+  },
+  {
+    "section": "Fase 26. Gobernanza: seguridad y prueba",
+    "path": "docs/acp/plan.md",
+    "start_line": 147,
+    "end_line": 149
+  },
+  {
+    "section": "Fase 27. Multi-Eyes: artefactos y riesgo",
+    "path": "docs/acp/plan.md",
+    "start_line": 150,
+    "end_line": 152
+  },
+  {
+    "section": "Fase 28. Multi-Eyes: quórum y ejecución",
+    "path": "docs/acp/plan.md",
+    "start_line": 153,
+    "end_line": 155
+  },
+  {
+    "section": "Fase 29. Multi-Eyes: integración",
+    "path": "docs/acp/plan.md",
+    "start_line": 156,
+    "end_line": 158
+  },
+  {
+    "section": "Fase 30. Roles y autorización",
+    "path": "docs/acp/plan.md",
+    "start_line": 159,
+    "end_line": 161
+  },
+  {
+    "section": "Fase 31. QA y defectos",
+    "path": "docs/acp/plan.md",
+    "start_line": 162,
+    "end_line": 164
+  },
+  {
+    "section": "Fase 32. Calidad y trazabilidad",
+    "path": "docs/acp/plan.md",
+    "start_line": 165,
+    "end_line": 167
+  },
+  {
+    "section": "Fase 33. Agent Resources as Code",
+    "path": "docs/acp/plan.md",
+    "start_line": 168,
+    "end_line": 170
+  },
+  {
+    "section": "Fase 34. Publicación y distribución IA",
+    "path": "docs/acp/plan.md",
+    "start_line": 171,
+    "end_line": 173
+  },
+  {
+    "section": "Fase 35. Branch Guardian",
+    "path": "docs/acp/plan.md",
+    "start_line": 174,
+    "end_line": 176
+  },
+  {
+    "section": "Fase 36. Git Gateway y recuperación",
+    "path": "docs/acp/plan.md",
+    "start_line": 177,
+    "end_line": 179
+  },
+  {
+    "section": "Fase 37. Bootstrap y guardrails",
+    "path": "docs/acp/plan.md",
+    "start_line": 180,
+    "end_line": 182
+  },
+  {
+    "section": "Fase 38. Cambios de emergencia",
+    "path": "docs/acp/plan.md",
+    "start_line": 183,
+    "end_line": 185
+  },
+  {
+    "section": "Fase 39. Comunicación persistente",
+    "path": "docs/acp/plan.md",
+    "start_line": 186,
+    "end_line": 188
+  },
+  {
+    "section": "Fase 40. Presencia y fallos",
+    "path": "docs/acp/plan.md",
+    "start_line": 189,
+    "end_line": 191
+  },
+  {
+    "section": "Fase 41. Watchers por sesión y proyecto",
+    "path": "docs/acp/plan.md",
+    "start_line": 192,
+    "end_line": 194
+  },
+  {
+    "section": "Fase 42. Asignación distribuida y supervisión",
+    "path": "docs/acp/plan.md",
+    "start_line": 195,
+    "end_line": 197
+  },
+  {
+    "section": "Fase 43. Instrucciones y directivas",
+    "path": "docs/acp/plan.md",
+    "start_line": 198,
+    "end_line": 200
+  },
+  {
+    "section": "Fase 44. Registro maestro de guardrails",
+    "path": "docs/acp/plan.md",
+    "start_line": 201,
+    "end_line": 203
+  },
+  {
+    "section": "Fase 45. Casos de desarrollo",
+    "path": "docs/acp/plan.md",
+    "start_line": 204,
+    "end_line": 206
+  },
+  {
+    "section": "Fase 46. Integración y ensayos distribuidos pendientes",
+    "path": "docs/acp/plan.md",
+    "start_line": 207,
+    "end_line": 209
+  },
+  {
+    "section": "Fase 47. Laboratorio portable y proveedor Git inicial",
+    "path": "docs/acp/plan.md",
+    "start_line": 210,
+    "end_line": 214
+  },
+  {
+    "section": "Fase 48. CIRP: auditoría y vectores de contexto",
+    "path": "docs/acp/plan.md",
+    "start_line": 215,
+    "end_line": 217
+  },
+  {
+    "section": "Fase 49. CIRP: preflight y procedencia OT",
+    "path": "docs/acp/plan.md",
+    "start_line": 218,
+    "end_line": 220
+  },
+  {
+    "section": "Fase 50. CIRP: identificadores y operaciones externas",
+    "path": "docs/acp/plan.md",
+    "start_line": 221,
+    "end_line": 223
+  },
+  {
+    "section": "Fase 51. CIRP: mitigaciones transversales restantes",
+    "path": "docs/acp/plan.md",
+    "start_line": 224,
+    "end_line": 226
+  },
+  {
+    "section": "Fase 52. CIRP: validación distribuida",
+    "path": "docs/acp/plan.md",
+    "start_line": 227,
+    "end_line": 228
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP session presence",
+  "type": "object",
+  "required": ["session_id", "agent_id", "principal", "runtime_id", "connection", "lifecycle", "activity", "availability", "health", "capacity", "sequence", "heartbeat_at", "heartbeat_epoch"],
+  "properties": {
+    "session_id": {"type": "string"},
+    "agent_id": {"type": "string"},
+    "principal": {"type": "string"},
+    "runtime_id": {"type": "string", "format": "uuid"},
+    "connection": {"enum": ["ONLINE", "SUSPECTED", "UNREACHABLE", "OFFLINE", "QUARANTINED"]},
+    "lifecycle": {"type": "string"},
+    "activity": {"enum": ["IDLE", "WORKING", "WAITING", "REVIEWING", "TESTING", "SUSPENDED"]},
+    "availability": {"enum": ["AVAILABLE", "BUSY", "LIMITED", "DO_NOT_DISTURB", "UNAVAILABLE", "OFFLINE"]},
+    "health": {"enum": ["HEALTHY", "SUSPECTED", "UNREACHABLE", "LOST", "CRASHED"]},
+    "capacity": {"type": "object", "properties": {"remaining": {"type": "integer", "minimum": 0, "maximum": 100}}},
+    "sequence": {"type": "integer", "minimum": 0},
+    "heartbeat_at": {"type": "string", "format": "date-time"},
+    "heartbeat_epoch": {"type": "number"}
+  }
+}

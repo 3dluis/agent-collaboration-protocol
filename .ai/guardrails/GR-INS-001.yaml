@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-INS-001"
+name: "Identidad del emisor"
+description: "Identidad del emisor"
+version: "1.0.0"
+owner: "ACP project"
+category: "INS"
+classification: "CORE"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: null
+required_enforcement_mode: "COOPERATIVE"
+effective_enforcement_mode: "COOPERATIVE"
+actions: []
+exception_policy: "NONE"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "DECLARED_ONLY"

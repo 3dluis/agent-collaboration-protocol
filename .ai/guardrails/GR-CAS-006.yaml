@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-CAS-006"
+name: "Conflictos entre casos"
+description: "Conflictos entre casos"
+version: "1.0.0"
+owner: "ACP project"
+category: "CAS"
+classification: "RECOMMENDED"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "CASE_CONFLICT"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

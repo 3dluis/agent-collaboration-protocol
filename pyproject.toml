@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-collaboration-protocol"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "File-backed coordination for cooperating software agents"
+dependencies = ["PyYAML>=6,<7"]
+
+[project.scripts]
+acp = "acp.cli:main"
+acp-watch = "acp.cli:watch_main"
+
+[tool.setuptools.packages.find]
+include = ["acp*"]

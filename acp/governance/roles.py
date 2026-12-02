@@ -1,0 +1,4 @@
+ROLES = set("PROJECT_OWNER PROJECT_MANAGER PROJECT_COORDINATOR SOLUTION_ARCHITECT TECHNICAL_LEAD SECURITY_LEAD TEAM_LEAD MODULE_OWNER DATABASE_LEAD QA_LEAD PRODUCT_OWNER SENIOR_DEVELOPER DEVELOPER QA_ENGINEER CONTRIBUTOR OBSERVER".split())
+
+def roles_for(config: dict, principal: str) -> set[str]:
+    return set(config.get("users", {}).get(principal, {}).get("roles", []))

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "mode": "PINNED_WORKTREE",
+  "target_branch": "main",
+  "deny_destructive_gateway": true,
+  "checkpoint_before_sync": true
+}

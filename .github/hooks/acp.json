@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [{"type": "command", "bash": "python3 bin/acp-copilot-hook.py start", "powershell": "python bin/acp-copilot-hook.py start", "cwd": ".", "timeoutSec": 10}],
+    "sessionEnd": [{"type": "command", "bash": "python3 bin/acp-copilot-hook.py end", "powershell": "python bin/acp-copilot-hook.py end", "cwd": ".", "timeoutSec": 10}]
+  }
+}

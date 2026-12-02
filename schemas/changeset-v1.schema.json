@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACCC Change Intent v1",
+  "type": "object",
+  "required": ["changeset_id", "session_id", "task_id", "workspace_id", "objective", "impact", "resources", "breaking", "state", "version"],
+  "properties": {
+    "changeset_id": {"type": "string", "format": "uuid"},
+    "session_id": {"type": "string"},
+    "task_id": {"type": "string", "format": "uuid"},
+    "workspace_id": {"type": "string", "format": "uuid"},
+    "objective": {"type": "string", "minLength": 1},
+    "impact": {"type": "object"},
+    "resources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "breaking": {"type": "boolean"},
+    "state": {"enum": ["PROPOSED", "CANCELLED", "INTEGRATED"]},
+    "version": {"type": "integer", "minimum": 1}
+  },
+  "additionalProperties": true
+}

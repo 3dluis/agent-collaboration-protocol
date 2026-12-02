@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-state-vector-v1.schema.json",
+  "type": "object",
+  "required": ["protocol_version", "vector_id", "repo", "entries", "dependencies", "sha256", "project_sha256", "observed_at"],
+  "properties": {
+    "protocol_version": {"const": "1.0"},
+    "vector_id": {"type": "string", "format": "uuid"},
+    "repo": {"type": "string", "minLength": 1},
+    "entries": {"type": "object", "additionalProperties": {"type": "string"}},
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "project_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "observed_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}

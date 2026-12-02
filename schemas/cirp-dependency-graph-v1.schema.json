@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-dependency-graph-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "graph_id", "repo", "edges", "unverified_files", "coverage", "limitations", "sha256", "created_at"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "graph_id": {"type": "string", "format": "uuid"},
+    "repo": {"type": "string"},
+    "edges": {"type": "array", "items": {"type": "object", "required": ["consumer", "dependency", "origin"], "properties": {
+      "consumer": {"type": "string"}, "dependency": {"type": "string"},
+      "origin": {"enum": ["DECLARED", "PYTHON_STATIC"]}}, "additionalProperties": false}},
+    "unverified_files": {"type": "array", "items": {"type": "string"}},
+    "coverage": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+# Roles y Quality Engineering
+
+`config/acp/roles.json` es la política versionada. Un rol especializado sólo puede seleccionarse si el principal OS aparece en `assignments`. El motor comprueba el rol efectivo de la sesión antes de escribir por `acp concurrency write`; una sesión QA Automation puede escribir en rutas de prueba configuradas, pero se rechazan rutas de producción, protegidas o enlazadas por symlink. Las acciones privilegiadas exigen otro mecanismo de autoridad. La configuración actual no asigna roles especializados a ningún principal.
+
+`acp qa discover` detecta `unittest`, `pytest` y la presencia de configuración Playwright. `acp qa run` ejecuta sólo `unittest` y `pytest` con argumentos fijos, timeout y resultado persistente en `qa/test-runs/`. El resultado guarda hash y tamaño de salida, sin almacenar stdout/stderr que podrían contener secretos. Playwright se detecta pero su ejecución queda bloqueada hasta declarar un ejecutable y una política de entorno específicos. `acp defect create/list/inspect/transition` persiste defectos y exige una transición válida; un implementador no puede verificar su propia corrección. Los hooks locales y la CLI no impiden escrituras externas: se necesitan permisos OS, sandbox o controles Git/CI para cumplimiento obligatorio.
+
+Pendiente: integridad estructural de tests, cobertura, certificación QA, trazabilidad completa, ambientes concurrentes y pruebas con usuarios OS independientes.
+
+`config/acp/quality.json` controla las barreras Definition of Ready y Done. Por defecto están deshabilitadas; cuando se habilitan, `task claim` exige aceptación y dependencias completas, y `task complete` exige resultado de prueba vinculado a la tarea, revisión y ausencia de defectos abiertos según la política. `acp quality ready|done TASK_ID` permite inspeccionar los motivos de bloqueo. Esta barrera se aplica a transiciones controladas por ACP; no sustituye CI del servidor Git.
+
+`acp trace link/query/gaps` almacena vínculos de trazabilidad por archivo individual e informa tareas sin vínculo de prueba y defectos sin tarea. Es un grafo explícito: todavía no se genera automáticamente desde OpenSpec o Git. `acp handoff propose/accept` usa un checkpoint verificado, notifica al receptor y sólo cambia el propietario cuando éste acepta. El receptor debe adquirir sus propios leases y revalidar sus permisos; ningún permiso se transfiere con la tarea.
+
+`acp certification request` vincula tarea, commit y ejecuciones de prueba pasadas. `acp certification certify` requiere rol QA y un principal OS diferente del solicitante; `validate` rechaza un candidato cuyo HEAD cambió. La prueba actual cubre el rechazo de autocertificación, pero no una certificación positiva entre usuarios OS distintos.

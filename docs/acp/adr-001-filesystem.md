@@ -1,0 +1,3 @@
+# ADR-001: archivos individuales y raíz compartida
+
+Estado: aceptada para implementación de referencia. Fecha de vigencia: 2026-12-01. Autor: equipo ACP. Contexto: múltiples agentes sin broker ni base de datos. Alternativas: archivo JSON único, SQLite compartido, broker externo. Decisión: archivos individuales JSON bajo `ACP_HOME`, publicación exclusiva y mutex por registro. Justificación: interoperabilidad y operación sin infraestructura adicional. Impacto: simplicidad y trazabilidad; no hay transacciones multiarchivo y los filesystems remotos necesitan validación. Aprobadores humanos: pendientes. Evidencia: pruebas locales en `tests/` y `bench/`.

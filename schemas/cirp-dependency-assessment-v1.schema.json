@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP CIRP dependency assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "assessment_id", "base", "source", "target", "impact", "compatibility", "direct", "transitive", "licenses", "security", "consumers", "environments", "tests", "evidence"],
+  "properties": {
+    "apiVersion": {"const": "acp.cirp/v1"},
+    "kind": {"const": "DependencyAssessment"},
+    "assessment_id": {"type": "string", "minLength": 1},
+    "base": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "impact": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL", "UNKNOWN"]},
+    "compatibility": {"enum": ["COMPATIBLE", "BREAKING", "UNKNOWN"]},
+    "direct": {"$ref": "#/$defs/strings"},
+    "transitive": {"$ref": "#/$defs/strings"},
+    "licenses": {"$ref": "#/$defs/strings"},
+    "security": {"$ref": "#/$defs/strings"},
+    "consumers": {"$ref": "#/$defs/strings"},
+    "environments": {"$ref": "#/$defs/strings"},
+    "tests": {"$ref": "#/$defs/strings"},
+    "evidence": {"$ref": "#/$defs/strings"}
+  },
+  "$defs": {"strings": {"type": "array", "items": {"type": "string", "minLength": 1}}}
+}

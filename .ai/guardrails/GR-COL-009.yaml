@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-COL-009"
+name: "Fencing de lease"
+description: "Fencing de lease"
+version: "1.0.0"
+owner: "ACP project"
+category: "COL"
+classification: "RECOMMENDED"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "LEASE_FENCE"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

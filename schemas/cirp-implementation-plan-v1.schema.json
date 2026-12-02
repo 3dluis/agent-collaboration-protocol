@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP CIRP implementation plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "steps"],
+  "properties": {
+    "apiVersion": {"const": "acp.cirp/v1"},
+    "kind": {"const": "ImplementationPlan"},
+    "steps": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "phase", "description", "task_id", "dependencies", "acceptance", "deliverables"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "phase": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 1},
+          "task_id": {"type": "string", "minLength": 1},
+          "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "acceptance": {"type": "string", "minLength": 1},
+          "deliverables": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    }
+  }
+}

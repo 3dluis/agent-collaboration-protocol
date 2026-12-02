@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-PRE-002"
+name: "Heartbeat con runtime vigente"
+description: "Heartbeat con runtime vigente"
+version: "1.0.0"
+owner: "ACP project"
+category: "PRE"
+classification: "RECOMMENDED"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "SESSION_RUNTIME"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

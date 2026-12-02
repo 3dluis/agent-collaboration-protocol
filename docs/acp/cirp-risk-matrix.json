@@ -1,0 +1,936 @@
+{
+  "schema_version": 1,
+  "evidence_scope": "local simulated and single-OS-user",
+  "guardrail_audit": "210 manifest IDs present in repository; this matrix does not invent missing validators or aliases",
+  "risks": [
+    {
+      "risk_id": "R01",
+      "risk_description": "Context drift",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/sessions/context.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/vector.py",
+        "acp/consistency/reconciliation.py"
+      ],
+      "components": [
+        "acp/consistency/vector.py",
+        "acp/consistency/reconciliation.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-INTEGRATION"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_selective_invalidation_and_policy_epoch",
+        "tests/test_consistency.py::test_project_watcher_notifies_only_affected_workspace"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_selective_invalidation_and_policy_epoch",
+        "tests/test_consistency.py::test_project_watcher_notifies_only_affected_workspace"
+      ],
+      "limitations": "Local Git/filesystem only; incomplete dependency declarations leave blind spots",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Expand dependency capture to sessions and tasks beyond managed workspaces",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R02",
+      "risk_description": "Architecture consistency",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/artifacts/registry.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/artifacts/registry.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No architecture fitness parser or validated language adapters",
+      "residual_risk": "HIGH",
+      "pending_activities": "Implement executable architecture rules and review fallback",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R03",
+      "risk_description": "Branch lineage and change provenance",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/workspace/manager.py",
+        "acp/git/guardian.py"
+      ],
+      "implemented_solution": [
+        "acp/workspace/manager.py"
+      ],
+      "components": [
+        "acp/workspace/manager.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-CASE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_development_cases.py::test_ot_case_workspace_uses_unique_case_branch"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_development_cases.py::test_ot_case_workspace_uses_unique_case_branch"
+      ],
+      "limitations": "Copied changes and cherry-pick provenance are not proven; no server Git enforcement",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add authoritative changeset lineage and cross-OT contamination validation",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R04",
+      "risk_description": "Plan execution ledger",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/tasks/assignment.py",
+        "acp/qa/traceability.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/plan_ledger.py"
+      ],
+      "components": [
+        "acp/consistency/plan_ledger.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CASE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_plan_ledger_blocks_unverified_and_stale_steps",
+        "tests/test_consistency.py::test_plan_ledger_rejects_cyclic_dependencies"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_plan_ledger_blocks_unverified_and_stale_steps",
+        "tests/test_consistency.py::test_plan_ledger_rejects_cyclic_dependencies"
+      ],
+      "limitations": "Only machine-readable approved plan steps; authorization and independent principal are simulated in local tests; no OpenSpec step extraction, no completed QG-CASE integration, and task verification source remains external",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Bind OpenSpec and full plan semantics to independently verified tasks, then integrate QG-CASE",
+      "implementation_status": "TESTED_UNIT",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R05",
+      "risk_description": "Functional capability registry",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/ai/resources.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/capabilities.py"
+      ],
+      "components": [
+        "acp/consistency/capabilities.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_capability_registry_deduplication_and_source_drift",
+        "tests/test_consistency.py::test_capability_source_symlink_is_rejected",
+        "tests/test_consistency.py::test_capability_manifest_tamper_fails_closed"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_capability_registry_deduplication_and_source_drift",
+        "tests/test_consistency.py::test_capability_source_symlink_is_rejected",
+        "tests/test_consistency.py::test_capability_manifest_tamper_fails_closed"
+      ],
+      "limitations": "Manual registration only; semantic similarity is lexical candidate, not functional equivalence; version updates pending",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add approved version transitions and broader code discovery",
+      "implementation_status": "TESTED_UNIT",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R06",
+      "risk_description": "Global dependency graph",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/dependencies/graph.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/dependency_graph.py"
+      ],
+      "components": [
+        "acp/consistency/dependency_graph.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-CASE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_global_dependency_impact_direct_and_transitive",
+        "tests/test_consistency.py::test_global_dependency_rejects_path_traversal"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_global_dependency_impact_direct_and_transitive",
+        "tests/test_consistency.py::test_global_dependency_rejects_path_traversal"
+      ],
+      "limitations": "Only declared and tracked Python static edges; dynamic/external dependencies remain unknown; not yet a blocking gate",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Connect contract, resource and DB analyzers and notify affected cases",
+      "implementation_status": "TESTED_UNIT",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R07",
+      "risk_description": "Database change coordination",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/locking/lease_manager.py",
+        "acp/consistency/external_operations.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/database.py"
+      ],
+      "components": [
+        "acp/consistency/database.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-RELEASE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_database_change_orders_concurrent_migrations",
+        "tests/test_consistency.py::test_database_change_collision_across_processes",
+        "tests/test_consistency.py::test_database_change_requires_confirmed_external_evidence",
+        "tests/test_consistency.py::test_database_object_identity_rejects_unsafe_names"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_database_change_orders_concurrent_migrations",
+        "tests/test_consistency.py::test_database_change_collision_across_processes",
+        "tests/test_consistency.py::test_database_change_requires_confirmed_external_evidence",
+        "tests/test_consistency.py::test_database_object_identity_rejects_unsafe_names"
+      ],
+      "limitations": "Plans and leases only; no real Oracle/PostgreSQL connector, DDL execution, server ACL or NFS/SMB proof",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Integrate approved DB gateway, verify real object state and test database-specific migration/rollback semantics",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R08",
+      "risk_description": "Dependency governance",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/changesets/impact_analyzer.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/dependencies.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "components": [
+        "acp/consistency/dependencies.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-INTEGRATION"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_dependency_assessment_is_bound_to_candidate_and_target",
+        "tests/test_consistency.py::test_dependency_assessment_unknown_fails_closed",
+        "tests/test_accc.py::test_merge_queue_requires_candidate_bound_dependency_assessment"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_dependency_assessment_is_bound_to_candidate_and_target",
+        "tests/test_consistency.py::test_dependency_assessment_unknown_fails_closed",
+        "tests/test_accc.py::test_merge_queue_requires_candidate_bound_dependency_assessment"
+      ],
+      "limitations": "Candidate-bound record and conservative local gate only; no automated license, vulnerability or transitive dependency scanner; file-name catalogue is incomplete; author-supplied evidence is not independently verified",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add ecosystem analyzers and independent approval for high-impact or breaking changes",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R09",
+      "risk_description": "Generated and binary artifacts",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/checkpoints/manager.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/checkpoints/manager.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "Checkpoint preservation does not prove generator reproducibility",
+      "residual_risk": "HIGH",
+      "pending_activities": "Record generators, parameters, owners and hashes",
+      "implementation_status": "PARTIALLY_ENFORCED",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R10",
+      "risk_description": "Environment fingerprinting",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/qa/certification.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/environment.py",
+        "acp/qa/tests.py",
+        "acp/qa/certification.py"
+      ],
+      "components": [
+        "acp/consistency/environment.py",
+        "acp/qa/tests.py",
+        "acp/qa/certification.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-RELEASE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_environment_fingerprint_detects_dependency_and_contract_drift",
+        "tests/test_consistency.py::test_environment_contract_rejects_unbounded_variable_capture",
+        "tests/test_roles_ai_qa.py::test_certification_rejects_missing_or_drifted_environment"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_environment_fingerprint_detects_dependency_and_contract_drift",
+        "tests/test_consistency.py::test_environment_contract_rejects_unbounded_variable_capture",
+        "tests/test_roles_ai_qa.py::test_certification_rejects_missing_or_drifted_environment"
+      ],
+      "limitations": "Local OS/Python/Git and known dependency files observed; external DB, compiler, container and browser versions are declarations only; no distributed host or provider validation",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add verified adapters for configured external runtimes and distributed environment parity tests",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R11",
+      "risk_description": "AI resource version pinning",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/ai/resources.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/ai/resources.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No session lockfile or revocation-at-use gate",
+      "residual_risk": "HIGH",
+      "pending_activities": "Bind resource versions per session and revalidate revocations",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R12",
+      "risk_description": "Semantic alignment",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/decisions/manager.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/decisions/manager.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No structured multi-agent interpretation comparison",
+      "residual_risk": "HIGH",
+      "pending_activities": "Add interpretation records and escalation",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R13",
+      "risk_description": "Global namespace registry",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/locking/lease_manager.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/namespaces.py"
+      ],
+      "components": [
+        "acp/consistency/namespaces.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_atomic_namespace_reservation_across_processes",
+        "tests/test_consistency.py::test_expired_namespace_fence_cannot_publish"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_atomic_namespace_reservation_across_processes",
+        "tests/test_consistency.py::test_expired_namespace_fence_cannot_publish"
+      ],
+      "limitations": "Local OS lock tested; NFS/SMB and cross-user ACL pending",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Integrate namespace reservations with APEX/migrations/APIs and test shared storage",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R14",
+      "risk_description": "Integration scheduling and backpressure",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/integration/merge_queue.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/integration/merge_queue.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-INTEGRATION"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No WIP, fairness or aging scheduler",
+      "residual_risk": "HIGH",
+      "pending_activities": "Add queue admission and starvation metrics",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R15",
+      "risk_description": "Documentation traceability",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/qa/traceability.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/qa/traceability.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No institutional document status ledger",
+      "residual_risk": "HIGH",
+      "pending_activities": "Link OT changes to required documents and Done gate",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R16",
+      "risk_description": "Integration candidate certification",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/qa/certification.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "implemented_solution": [
+        "acp/qa/certification.py"
+      ],
+      "components": [
+        "acp/qa/certification.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-INTEGRATION",
+        "QG-RELEASE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_roles_ai_qa.py::test_certification_rejects_missing_or_drifted_environment"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_roles_ai_qa.py::test_certification_rejects_missing_or_drifted_environment"
+      ],
+      "limitations": "Individual QA certification now revalidates local environment; combined candidate, destination movement and policy binding remain incomplete",
+      "residual_risk": "HIGH",
+      "pending_activities": "Pin combined candidate, destination and policy, then revalidate changed inputs",
+      "implementation_status": "PARTIALLY_ENFORCED",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R17",
+      "risk_description": "Functional preservation",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/conflicts/semantic.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/capabilities.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "components": [
+        "acp/consistency/capabilities.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-CASE",
+        "QG-INTEGRATION"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_capability_removal_requires_review",
+        "tests/test_consistency.py::test_capability_rename_requires_review",
+        "tests/test_accc.py::test_merge_queue_blocks_registered_capability_removal"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_capability_removal_requires_review",
+        "tests/test_consistency.py::test_capability_rename_requires_review",
+        "tests/test_accc.py::test_merge_queue_blocks_registered_capability_removal"
+      ],
+      "limitations": "Only registered implementation files are protected at Merge Queue; no approved deprecation flow, dynamic consumers unknown",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add review/approval path for legitimate removal and detect symbol-level/public API changes",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R18",
+      "risk_description": "Infrastructure change governance",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/roles/access.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/roles/access.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-RELEASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No shared infrastructure inventory or resource impact gate",
+      "residual_risk": "HIGH",
+      "pending_activities": "Register protected infrastructure and notify affected OT",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R19",
+      "risk_description": "External operation ledger",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/storage.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/external_operations.py"
+      ],
+      "components": [
+        "acp/consistency/external_operations.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_external_operation_unknown_outcome_blocks_retry",
+        "tests/test_consistency.py::test_external_operation_requires_evidence"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_external_operation_unknown_outcome_blocks_retry",
+        "tests/test_consistency.py::test_external_operation_requires_evidence"
+      ],
+      "limitations": "Ledger does not execute external effects; gateway integration and reconciliation pending; no exactly-once claim",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Wire external gateways and watcher recovery to ledger",
+      "implementation_status": "TESTED_UNIT",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R20",
+      "risk_description": "Technical debt gates",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/qa/gates.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/qa/gates.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No baseline-aware debt comparison",
+      "residual_risk": "HIGH",
+      "pending_activities": "Record baseline and only gate newly introduced debt",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R21",
+      "risk_description": "Control plane reliability",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/storage.py",
+        "acp/watcher/service.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/health.py"
+      ],
+      "components": [
+        "acp/consistency/health.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-PREFLIGHT",
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_preflight_reports_missing_controls_fail_closed",
+        "tests/test_consistency.py::test_control_plane_health_requires_live_watcher"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_preflight_reports_missing_controls_fail_closed",
+        "tests/test_consistency.py::test_control_plane_health_requires_live_watcher"
+      ],
+      "limitations": "Health is checked by preflight, not all gateways; no split-brain prevention on NFS/SMB",
+      "residual_risk": "HIGH",
+      "pending_activities": "Add journals, recovery, central writer fallback and enforce health in every protected gateway",
+      "implementation_status": "PARTIALLY_ENFORCED",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R22",
+      "risk_description": "Workspace resource governance",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/workspace/manager.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/workspace/manager.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-PREFLIGHT"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No CPU/RAM/disk quotas or safe cache",
+      "residual_risk": "HIGH",
+      "pending_activities": "Implement capacity reservations without cleanup of pending work",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R23",
+      "risk_description": "Policy epoch and revocation",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/governance/authority.py",
+        "acp/security/trusted_policy.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/vector.py",
+        "acp/consistency/policy_epoch.py"
+      ],
+      "components": [
+        "acp/consistency/vector.py",
+        "acp/consistency/policy_epoch.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_authority_change_invalidates_security_context",
+        "tests/test_consistency.py::test_policy_epoch_changes_and_revokes_old_generation",
+        "tests/test_consistency.py::test_policy_epoch_recovers_interrupted_pointer_update",
+        "tests/test_development_cases.py::test_case_task_uses_isolated_workspace_and_bounded_changeset"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_authority_change_invalidates_security_context",
+        "tests/test_consistency.py::test_policy_epoch_changes_and_revokes_old_generation",
+        "tests/test_consistency.py::test_policy_epoch_recovers_interrupted_pointer_update",
+        "tests/test_development_cases.py::test_case_task_uses_isolated_workspace_and_bounded_changeset"
+      ],
+      "limitations": "Only managed workspace writes revalidate; edit-and-revert between observations is undetectable; no server-side policy enforcement",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Require current policy generation at every protected gateway and test real revocation races",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R24",
+      "risk_description": "Design system governance",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/qa/tests.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/qa/tests.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "No design resource registry or visual baseline approval",
+      "residual_risk": "HIGH",
+      "pending_activities": "Register shared design assets and consumers",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R25",
+      "risk_description": "Runtime release governance",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/__init__.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/__init__.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-RUNTIME"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [
+        "tests/test_consistency.py::test_preflight_reports_missing_controls_fail_closed"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_preflight_reports_missing_controls_fail_closed"
+      ],
+      "limitations": "Runtime is currently imported from writable source tree; gate returns UNVERIFIABLE",
+      "residual_risk": "HIGH",
+      "pending_activities": "Separate stable/recovery installs and implement controlled promotion",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "HIGH"
+    },
+    {
+      "risk_id": "R26",
+      "risk_description": "Resource ownership",
+      "impact": "MEDIUM",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/roles/access.py",
+        "acp/development_cases/manager.py"
+      ],
+      "implemented_solution": [
+        "acp/consistency/ownership.py",
+        "acp/consistency/preflight.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "components": [
+        "acp/consistency/ownership.py",
+        "acp/consistency/preflight.py",
+        "acp/integration/quality_gate.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-CHANGE",
+        "QG-INTEGRATION"
+      ],
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_ownership_requires_approval_and_blocks_other_principal",
+        "tests/test_consistency.py::test_ownership_manifest_tamper_fails_closed",
+        "tests/test_accc.py::test_merge_queue_blocks_foreign_owned_resource"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_ownership_requires_approval_and_blocks_other_principal",
+        "tests/test_consistency.py::test_ownership_manifest_tamper_fails_closed",
+        "tests/test_accc.py::test_merge_queue_blocks_foreign_owned_resource"
+      ],
+      "limitations": "Only explicitly registered active scopes; activation gate mocked in tests; same-OS-user simulation, no real cross-user ACL",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add approved cross-team change requests, multi-user integration and owner transition governance",
+      "implementation_status": "TESTED_INTEGRATION",
+      "dependencies": [],
+      "priority": "MEDIUM"
+    },
+    {
+      "risk_id": "R27",
+      "risk_description": "Cross-case release coordination",
+      "impact": "HIGH",
+      "probability": "UNASSESSED",
+      "existing_coverage": [
+        "acp/development_cases/manager.py",
+        "acp/integration/merge_queue.py"
+      ],
+      "implemented_solution": [],
+      "components": [
+        "acp/development_cases/manager.py",
+        "acp/integration/merge_queue.py"
+      ],
+      "skills": [],
+      "guardrails": [],
+      "quality_gates": [
+        "QG-RELEASE"
+      ],
+      "enforcement_mode": "UNVERIFIED",
+      "tests_executed": [],
+      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
+      "evidence": [],
+      "limitations": "Individually certified OT cannot imply combined release compatibility",
+      "residual_risk": "HIGH",
+      "pending_activities": "Build combined candidate and deployment DAG",
+      "implementation_status": "PENDING",
+      "dependencies": [],
+      "priority": "HIGH"
+    }
+  ]
+}

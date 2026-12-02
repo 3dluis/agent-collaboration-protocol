@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "case_management": {
+    "enabled": true,
+    "cross_user_membership": false,
+    "membership_grants": [],
+    "require_approved_plan_for_execution": true,
+    "global_resource_locks": true,
+    "preserve_workspaces": true
+  }
+}

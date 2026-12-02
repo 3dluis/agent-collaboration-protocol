@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${ACP_HOME:?Set ACP_HOME to the absolute shared ACP directory}"
+exec python3 -m acp watch --scope project "$@"

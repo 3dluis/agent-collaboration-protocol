@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-database-change-v1.schema.json",
+  "type": "object",
+  "required": ["apiVersion", "kind", "change_id", "engine", "environment", "instance", "schema", "object_type", "name", "proposed_change", "initial_state", "sequence", "preconditions", "postconditions", "dependencies", "compatibility", "tests", "recovery"],
+  "properties": {
+    "apiVersion": {"const": "acp.cirp/v1"},
+    "kind": {"const": "DatabaseChange"},
+    "change_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "engine": {"type": "string", "pattern": "^[A-Za-z0-9_.#$-]+$"},
+    "environment": {"type": "string", "minLength": 1},
+    "instance": {"type": "string", "minLength": 1},
+    "schema": {"type": "string", "minLength": 1},
+    "object_type": {"enum": ["TABLE", "VIEW", "MATERIALIZED_VIEW", "PACKAGE", "PROCEDURE", "FUNCTION", "TRIGGER", "JOB", "GRANT", "SYNONYM", "SEQUENCE", "CONSTRAINT", "INDEX", "SCHEMA", "OTHER"]},
+    "name": {"type": "string", "minLength": 1},
+    "proposed_change": {"type": "string", "minLength": 1},
+    "initial_state": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 1},
+    "preconditions": {"type": "array", "items": {"type": "string"}},
+    "postconditions": {"type": "array", "items": {"type": "string"}},
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "compatibility": {"enum": ["BACKWARD_COMPATIBLE", "EXPAND_MIGRATE_CONTRACT", "BREAKING", "UNKNOWN"]},
+    "tests": {"type": "array", "items": {"type": "string"}},
+    "recovery": {"type": "string", "minLength": 1},
+    "case_id": {"type": ["string", "null"]},
+    "task_id": {"type": ["string", "null"]}
+  }, "additionalProperties": false
+}

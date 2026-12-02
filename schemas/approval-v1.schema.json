@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP Artifact Approval v1",
+  "type": "object",
+  "required": ["request_id", "artifact_id", "artifact_hash", "artifact_version", "author_principal", "policy", "policy_hash", "operation", "scope", "risk", "state", "votes"],
+  "properties": {
+    "request_id": {"type": "string", "format": "uuid"},
+    "artifact_id": {"type": "string", "format": "uuid"},
+    "artifact_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "artifact_version": {"type": "integer", "minimum": 1},
+    "author_principal": {"type": "string"},
+    "policy": {"type": "object"},
+    "policy_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "operation": {"type": "string", "minLength": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "risk": {"type": "object"},
+    "state": {"type": "string"},
+    "votes": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "required_checks": {
+    "unit": ["python3", "-m", "unittest", "discover", "-s", "tests"],
+    "diff": ["git", "diff", "--check"]
+  },
+  "require_review": true,
+  "require_leases": true,
+  "require_approval": false,
+  "protected_branches": ["main", "master", "production", "release/"]
+}

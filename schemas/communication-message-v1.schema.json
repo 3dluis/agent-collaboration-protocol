@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.example/schemas/communication-message-v1.schema.json",
+  "title": "ACP persistent communication message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "message_id", "correlation_id", "causation_id", "conversation_id", "sender", "sender_principal", "sender_session", "recipient_selectors", "effective_recipients", "message_type", "priority", "subject", "payload", "references", "classification", "created_at", "expires_at", "delivery_policy", "requires_ack", "requires_response", "idempotency_key", "sha256"],
+  "properties": {
+    "protocol_version": {"const": "1.0"},
+    "message_id": {"type": "string", "format": "uuid"},
+    "correlation_id": {"type": "string", "format": "uuid"},
+    "causation_id": {"type": ["string", "null"], "format": "uuid"},
+    "conversation_id": {"type": "string", "format": "uuid"},
+    "sender": {"type": "string"},
+    "sender_principal": {"type": "string"},
+    "sender_session": {"type": "string"},
+    "recipient_selectors": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["type", "value"], "properties": {"type": {"enum": ["SESSION", "USER", "ROLE", "TEAM", "PROJECT", "CASE", "CAPABILITY", "BROADCAST"]}, "value": {"type": "string"}}}},
+    "effective_recipients": {"type": "array", "items": {"type": "string"}},
+    "message_type": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,79}$"},
+    "priority": {"enum": ["P0", "P1", "P2", "P3", "P4", "P5"]},
+    "subject": {"type": "string"},
+    "payload": {"type": "object"},
+    "references": {"type": "array"},
+    "classification": {"enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"},
+    "delivery_policy": {"enum": ["ALL", "ONE"]},
+    "requires_ack": {"type": "boolean"},
+    "requires_response": {"type": "boolean"},
+    "idempotency_key": {"type": "string"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

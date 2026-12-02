@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "assignments": {},
+  "protected": ["config/acp/**", ".github/**", ".githooks/**", "acp/**"],
+  "test_paths": ["tests/**", "test/**", "**/tests/**", "**/test/**", "**/*.spec.*", "**/*.test.*"],
+  "role_permissions": {
+    "QA_ANALYST": ["READ", "REVIEW"],
+    "QA_AUTOMATION_ENGINEER": ["READ", "REVIEW", "WRITE_TEST", "EXECUTE_TEST"],
+    "QA_E2E_ENGINEER": ["READ", "WRITE_TEST", "EXECUTE_TEST"],
+    "QA_UNIT_TEST_ENGINEER": ["READ", "WRITE_TEST", "EXECUTE_TEST"],
+    "QA_INTEGRATION_ENGINEER": ["READ", "WRITE_TEST", "EXECUTE_TEST"]
+  }
+}

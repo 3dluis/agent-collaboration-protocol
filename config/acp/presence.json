@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "heartbeat_interval_seconds": 30,
+  "suspected_after_seconds": 60,
+  "unreachable_after_seconds": 120,
+  "lost_after_seconds": 300,
+  "session_watcher_stale_after_seconds": 90,
+  "auto_reassign": false,
+  "preserve_workspaces": true
+}

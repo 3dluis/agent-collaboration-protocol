@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-policy-epoch-v1.schema.json",
+  "type": "object",
+  "required": ["schema_version", "epoch", "sha256", "components", "observed_at", "previous_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "epoch": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "components": {
+      "type": "object",
+      "required": ["policy:core", "policy:authority"],
+      "properties": {
+        "policy:core": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "policy:authority": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "observed_at": {"type": "string", "format": "date-time"},
+    "previous_sha256": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

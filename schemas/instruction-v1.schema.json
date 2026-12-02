@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP Instruction v1",
+  "type": "object",
+  "required": ["protocol_version", "instruction_id", "instruction_type", "instruction_mode", "sender", "sender_principal", "sender_session", "recipients", "subject", "description", "structured_payload", "validity", "created_at", "integrity_hash"],
+  "properties": {
+    "protocol_version": {"const": "1.0"},
+    "instruction_id": {"type": "string", "format": "uuid"},
+    "instruction_type": {"type": "string"},
+    "instruction_mode": {"enum": ["ADVISORY", "REQUESTED", "MANDATORY", "CONDITIONAL", "APPROVAL_REQUIRED", "EMERGENCY"]},
+    "sender": {"type": "string"},
+    "sender_principal": {"type": "string"},
+    "sender_session": {"type": "string"},
+    "recipients": {"type": "array", "minItems": 1},
+    "subject": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "structured_payload": {"type": "object"},
+    "validity": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "integrity_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

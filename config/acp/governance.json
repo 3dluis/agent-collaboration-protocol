@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "mode": "DISABLED",
+  "users": {},
+  "authority_matrix": {},
+  "session_modes": {},
+  "escalation": {},
+  "approval_policies": {}
+}

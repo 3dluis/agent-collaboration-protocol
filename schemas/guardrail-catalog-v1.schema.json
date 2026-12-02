@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP Guardrail Catalog v1",
+  "type": "object",
+  "required": ["apiVersion", "kind", "version", "guardrails"],
+  "properties": {
+    "apiVersion": {"const": "acp.ai/v1"},
+    "kind": {"const": "GuardrailCatalog"},
+    "version": {"type": "string"},
+    "guardrails": {"type": "array", "minItems": 210, "items": {"type": "object", "required": ["id", "name", "version", "category", "classification", "enforcement_mode", "status"]}}
+  }
+}

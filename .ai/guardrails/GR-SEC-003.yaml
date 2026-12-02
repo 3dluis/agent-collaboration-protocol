@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-SEC-003"
+name: "Path traversal denegado"
+description: "Path traversal denegado"
+version: "1.0.0"
+owner: "ACP project"
+category: "SEC"
+classification: "RECOMMENDED"
+severity: "HIGH"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "ACP_RELATIVE_PATH"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

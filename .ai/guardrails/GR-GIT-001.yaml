@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-GIT-001"
+name: "Rama fijada por sesión"
+description: "Rama fijada por sesión"
+version: "1.0.0"
+owner: "ACP project"
+category: "GIT"
+classification: "CORE"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "BRANCH_PIN"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "NONE"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

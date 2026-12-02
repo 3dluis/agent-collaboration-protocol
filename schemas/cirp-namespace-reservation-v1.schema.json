@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-namespace-reservation-v1.schema.json",
+  "type": "object",
+  "required": ["reservation_id", "namespace", "identifier", "principal", "session_id", "runtime_id", "fence", "state", "created_at", "expires_epoch", "revision"],
+  "properties": {
+    "reservation_id": {"type": "string", "format": "uuid"},
+    "namespace": {"type": "string", "minLength": 1},
+    "identifier": {"type": "string", "minLength": 1},
+    "principal": {"type": "string"},
+    "session_id": {"type": "string"},
+    "runtime_id": {"type": "string"},
+    "task_id": {"type": ["string", "null"]},
+    "case_id": {"type": ["string", "null"]},
+    "fence": {"type": "integer", "minimum": 1},
+    "state": {"enum": ["RESERVED", "USED", "RELEASED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_epoch": {"type": "number"},
+    "revision": {"type": "integer", "minimum": 1}
+  },
+  "additionalProperties": true
+}

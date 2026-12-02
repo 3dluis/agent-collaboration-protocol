@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/development-case-declaration-v1.schema.json",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {"const": "acp.dev/v1"},
+    "kind": {"const": "DevelopmentCase"},
+    "metadata": {"type": "object", "required": ["id", "name"], "properties": {
+      "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$"},
+      "name": {"type": "string", "minLength": 1}
+    }, "additionalProperties": false},
+    "spec": {"type": "object", "required": ["acceptance_criteria"], "properties": {
+      "description": {"type": "string"},
+      "acceptance_criteria": {"type": "string", "minLength": 1},
+      "resources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "requirements": {"type": "array", "items": {"type": "string"}},
+      "objectives": {"type": "array", "items": {"type": "string"}},
+      "scope": {"type": "string"},
+      "plan_ref": {"type": "string"},
+      "openspec_ref": {"type": "string"},
+      "deliverables": {"type": "array", "items": {"type": "string"}},
+      "risk": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+      "priority": {"type": "integer", "minimum": 0, "maximum": 9},
+      "tests": {"type": "array", "items": {"type": "string"}},
+      "quality_gates": {"type": "array", "items": {"type": "string"}},
+      "approval_refs": {"type": "array", "items": {"type": "string"}},
+      "git_refs": {"type": "array", "items": {"type": "string"}},
+      "external_system": {"type": "string"}
+    }, "additionalProperties": false}
+  }, "additionalProperties": false
+}

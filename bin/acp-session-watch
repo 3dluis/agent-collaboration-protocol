@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${ACP_HOME:?Set ACP_HOME to the absolute shared ACP directory}"
+if [[ $# -lt 2 ]]; then
+  echo "usage: acp-session-watch SESSION_ID RUNTIME_ID [watch options]" >&2
+  exit 2
+fi
+session_id=$1
+runtime_id=$2
+shift 2
+exec python3 -m acp watch --scope session --session "$session_id" --runtime-id "$runtime_id" "$@"

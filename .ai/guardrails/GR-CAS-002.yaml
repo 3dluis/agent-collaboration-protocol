@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-CAS-002"
+name: "Roles efectivos por caso"
+description: "Roles efectivos por caso"
+version: "1.0.0"
+owner: "ACP project"
+category: "CAS"
+classification: "RECOMMENDED"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "CASE_ROLE"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

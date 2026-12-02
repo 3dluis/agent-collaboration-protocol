@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/acp/schemas/message-v1.schema.json",
+  "title": "ACP Message v1",
+  "type": "object",
+  "required": ["protocol_version", "message_id", "correlation_id", "causation_id", "thread_id", "sender", "recipients", "message_type", "priority", "created_at", "expires_at", "requires_ack", "task_id", "payload", "references", "security_classification", "idempotency_key"],
+  "properties": {
+    "protocol_version": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+    "message_id": {"type": "string", "format": "uuid"},
+    "correlation_id": {"type": "string", "format": "uuid"},
+    "causation_id": {"type": ["string", "null"]},
+    "thread_id": {"type": "string", "format": "uuid"},
+    "sender": {"type": "string"},
+    "recipients": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "message_type": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+    "priority": {"type": "integer", "minimum": 0, "maximum": 9},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": ["string", "null"], "format": "date-time"},
+    "requires_ack": {"type": "boolean"},
+    "task_id": {"type": ["string", "null"]},
+    "payload": {"type": "object"},
+    "references": {"type": "array", "items": {"type": "object"}},
+    "security_classification": {"enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]},
+    "idempotency_key": {"type": "string"}
+  },
+  "additionalProperties": true
+}

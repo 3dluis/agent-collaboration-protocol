@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "task_assignment": {
+    "enabled": true,
+    "cross_user": {
+      "enabled": false,
+      "require_supervisor_authority": true,
+      "grants": []
+    },
+    "assignment": {
+      "default_mode": "USER_ASSIGNMENT",
+      "offline_delivery": true,
+      "require_acceptance": true,
+      "auto_accept_authorized": false
+    },
+    "dispatch": {
+      "respect_dependencies": true,
+      "prevent_duplicate_execution": true
+    },
+    "delegation": {
+      "enabled": true,
+      "maximum_depth": 3
+    },
+    "recovery": {
+      "automatic_reassignment": false,
+      "preserve_workspace": true
+    }
+  }
+}

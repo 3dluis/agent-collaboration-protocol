@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-CAS-001"
+name: "Membresía del caso"
+description: "Membresía del caso"
+version: "1.0.0"
+owner: "ACP project"
+category: "CAS"
+classification: "CORE"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: "CASE_MEMBERSHIP"
+required_enforcement_mode: "ENFORCE"
+effective_enforcement_mode: "ENFORCE"
+actions: []
+exception_policy: "NONE"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "IMPLEMENTED_IN_ENGINE"

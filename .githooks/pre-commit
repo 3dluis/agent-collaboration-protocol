@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+ACP_REPO_ROOT=$(git rev-parse --show-toplevel) || exit 2
+PYTHONPATH="$ACP_REPO_ROOT${PYTHONPATH:+:$PYTHONPATH}" python3 -m acp git hook-check --phase pre-commit

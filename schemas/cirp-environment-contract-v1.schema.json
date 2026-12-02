@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP CIRP environment contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "spec"],
+  "properties": {
+    "apiVersion": {"const": "acp.cirp/v1"},
+    "kind": {"const": "EnvironmentContract"},
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "compilers": {"$ref": "#/$defs/versions"},
+        "containers": {"$ref": "#/$defs/versions"},
+        "databases": {"$ref": "#/$defs/versions"},
+        "browsers": {"$ref": "#/$defs/versions"},
+        "tools": {"$ref": "#/$defs/versions"},
+        "configuration": {"$ref": "#/$defs/versions"},
+        "variables": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"}}
+      }
+    }
+  },
+  "$defs": {"versions": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}}
+}

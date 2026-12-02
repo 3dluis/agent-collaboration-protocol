@@ -1,0 +1,7 @@
+# Gobernanza opcional
+
+`config/acp/governance.json` define modo DISABLED, FLAT, HIERARCHICAL, DOMAIN_BASED, COMMITTEE o HYBRID. La configuración por defecto está deshabilitada; seguridad OS, leases y reglas Git siguen activas. La matriz concede autoridad por categoría, ámbito y riesgo exactos, sin asumir que un rol superior controla todos los ámbitos. La jerarquía detecta ciclos. La sesión tiene modo OBSERVE_ONLY, ADVISORY, DELEGATED, HUMAN_APPROVAL_REQUIRED o AUTONOMOUS; el valor por defecto ADVISORY no puede resolver.
+
+`acp decision request` persiste la solicitud y crea índices por principal, incluso si no hay agente conectado. `acp decision inbox` solo muestra la bandeja del principal OS actual. Una reclamación se hace mediante actualización atómica; una resolución revalida contexto y hash de política, y solo una puede cerrar la solicitud. `acp decision watch` procesa plazos sin LLM: expira o escala, nunca aprueba por silencio.
+
+Las delegaciones creadas por el motor son propuestas y no se activan sin atestación administrativa externa. Las decisiones HIGH/CRITICAL exigen humano. No hay mecanismo de aprobación humana verificable instalado; esas decisiones permanecen pendientes. Para protección frente a usuarios con escritura sobre la configuración se requiere propiedad/ACL administrativa o firma externa. El modo habilitado en un repositorio editable por el mismo agente es funcional para coordinación, pero no una frontera de seguridad.

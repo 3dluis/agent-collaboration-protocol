@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-SUP-004"
+name: "Evidencia vinculada a tarea"
+description: "Evidencia vinculada a tarea"
+version: "1.0.0"
+owner: "ACP project"
+category: "SUP"
+classification: "RECOMMENDED"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: null
+required_enforcement_mode: "COOPERATIVE"
+effective_enforcement_mode: "COOPERATIVE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "DECLARED_ONLY"

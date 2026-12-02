@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-external-operation-v1.schema.json",
+  "type": "object",
+  "required": ["operation_id", "schema_version", "idempotency_key_hash", "fingerprint", "session_id", "runtime_id", "principal", "operation", "target", "request", "authorization_id", "state", "created_at", "updated_at", "revision", "attempts", "evidence"],
+  "properties": {
+    "operation_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"const": 1},
+    "idempotency_key_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "session_id": {"type": "string"},
+    "runtime_id": {"type": "string"},
+    "principal": {"type": "string"},
+    "operation": {"type": "string"},
+    "target": {"type": "string"},
+    "request": {"type": "object"},
+    "authorization_id": {"type": "string"},
+    "state": {"enum": ["PREPARED", "EXECUTING", "CONFIRMED", "FAILED", "UNKNOWN_OUTCOME", "RECONCILED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "revision": {"type": "integer", "minimum": 1},
+    "attempts": {"type": "integer", "minimum": 0},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

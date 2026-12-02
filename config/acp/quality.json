@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "enabled": false,
+  "ready": {"acceptance_required": true, "dependencies_complete": true},
+  "done": {"passing_test_required": true, "open_defects_allowed": false, "review_required": true}
+}

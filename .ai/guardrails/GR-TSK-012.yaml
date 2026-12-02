@@ -1,0 +1,23 @@
+# ACP guardrail manifest v1
+id: "GR-TSK-012"
+name: "Sin ciclos de delegación"
+description: "Sin ciclos de delegación"
+version: "1.0.0"
+owner: "ACP project"
+category: "TSK"
+classification: "RECOMMENDED"
+severity: "MEDIUM"
+status: "ACTIVE"
+scope: ["project"]
+events: []
+conditions: []
+rules: []
+validator: null
+required_enforcement_mode: "COOPERATIVE"
+effective_enforcement_mode: "COOPERATIVE"
+actions: []
+exception_policy: "ADMIN_APPROVAL"
+dependencies: []
+evaluations: []
+audit: true
+implementation_status: "DECLARED_ONLY"

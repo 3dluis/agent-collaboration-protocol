@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:acp:schema:project-bootstrap:v1",
+  "title": "ACP project bootstrap declaration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {"const": "acp.project/v1"},
+    "kind": {"const": "ACPProject"},
+    "profile": {"enum": ["standalone", "collaborative", "enterprise", "strict", "custom"]},
+    "project": {"type": "string", "minLength": 1},
+    "target_branch": {"type": "string", "minLength": 1},
+    "acp_home": {"type": "string", "minLength": 1}
+  }
+}
