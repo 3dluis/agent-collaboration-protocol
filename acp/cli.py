@@ -702,7 +702,7 @@ def execute(args, s: Storage):
                "artifact", "approval", "execution", "governance", "decision"):
         from . import accc_cli
         return accc_cli.execute(args, s)
-    if cmd in ("role", "qa", "defect", "quality", "trace", "handoff", "certification", "ai-resource", "guardrail"):
+    if cmd in ("role", "qa", "defect", "quality", "trace", "handoff", "certification", "ai-resource", "ai-pin", "guardrail"):
         from . import qa_cli
         return qa_cli.execute(args, s)
     if cmd in ("change", "incident", "break-glass"):

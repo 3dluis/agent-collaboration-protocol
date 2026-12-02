@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from acp.ai.resources import AIResources
+from acp.ai.pinning import ResourcePins
 from acp.core import Registry, Tasks, identity
 from acp.qa.defects import Defects
 from acp.qa.tests import discover, run
@@ -68,6 +69,46 @@ class RolesAIQATests(unittest.TestCase):
         with self.assertRaises(ACPError): manager.publish("skill_one", self.dev["agent_id"], "missing")
         (self.repo / ".ai/resources/Skill/skill_one.json").write_text("tampered")
         with self.assertRaises(ACPError): manager.inspect("skill_one")
+
+    def test_ai_pins_revalidate_transitive_revocation_and_session_scope(self):
+        manager = AIResources(self.s, self.repo)
+        def manifest(rid, deps=None):
+            return {"apiVersion": "acp.ai/v1", "kind": "Skill",
+                    "metadata": {"id": rid, "name": rid, "version": "1.0.0"},
+                    "spec": {"dependencies": deps or []}}
+        for rid, deps in (("shared_base", []), ("root_skill", ["shared_base"])):
+            manager.propose(self.dev["agent_id"], manifest(rid, deps))
+            # Publication authorization is outside this test; simulate a
+            # published registry entry to exercise the runtime pin guard.
+            self.s.mutate(f"ai/registry/{rid}.json", lambda x: {**x, "state": "PUBLISHED"})
+        pins = ResourcePins(self.s, self.repo)
+        pin = pins.pin(self.dev["session_id"], ["root_skill"])
+        self.assertEqual(pin["sha256"], pins.pin(self.dev["session_id"], ["root_skill"])["sha256"])
+        self.assertEqual(["root_skill", "shared_base"], sorted(pin["resources"]))
+        self.assertTrue(pins.check_use(self.dev["session_id"], "root_skill", "READ")["allowed"])
+        with self.assertRaises(ACPError): pins.check_use(self.qa["session_id"], "root_skill", "READ")
+        with self.assertRaises(ACPError): pins.pin(self.dev["session_id"], ["shared_base"])
+        with self.assertRaises(ACPError):
+            manager.revoke("shared_base", self.dev["agent_id"], "missing", "security incident")
+        with patch("acp.execution.gate.ExecutionGate.validate", return_value={"state": "ACTIVE"}):
+            manager.revoke("shared_base", self.dev["agent_id"], "synthetic-token", "security incident")
+        with self.assertRaises(ACPError): pins.validate(self.dev["session_id"])
+        from acp.consistency.preflight import run as preflight
+        report = preflight(self.s, self.dev["session_id"], "QG-CHANGE")
+        self.assertIn("ai_resource_pins", [x["control"] for x in report["failed"]])
+
+    def test_ai_pin_rejects_unpublished_and_tampered_declaration(self):
+        manager = AIResources(self.s, self.repo)
+        document = {"apiVersion": "acp.ai/v1", "kind": "Skill",
+                    "metadata": {"id": "pending_skill", "name": "Pending", "version": "1.0.0"},
+                    "spec": {"dependencies": []}}
+        manager.propose(self.dev["agent_id"], document)
+        pins = ResourcePins(self.s, self.repo)
+        with self.assertRaises(ACPError): pins.pin(self.dev["session_id"], ["pending_skill"])
+        self.s.mutate("ai/registry/pending_skill.json", lambda x: {**x, "state": "PUBLISHED"})
+        pins.pin(self.dev["session_id"], ["pending_skill"])
+        (self.repo / ".ai/resources/Skill/pending_skill.json").write_text("tampered")
+        with self.assertRaises(ACPError): pins.validate(self.dev["session_id"])
 
     def test_framework_discovery_only_existing(self):
         self.assertEqual(discover(self.repo), [])

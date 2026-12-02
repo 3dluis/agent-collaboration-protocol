@@ -45,11 +45,21 @@ def register(group):
     for name in ("certify", "validate", "inspect"): cert[name].add_argument("certification_id")
     cert["certify"].add_argument("--agent", required=True); cert["certify"].add_argument("--repo", default=".")
     cert["validate"].add_argument("--repo", default=".")
-    ai = group("ai-resource", "propose list inspect dependencies publish".split())
+    ai = group("ai-resource", "propose list inspect dependencies publish revoke".split())
     ai["propose"].add_argument("--agent", required=True); ai["propose"].add_argument("--file", required=True)
     ai["list"].add_argument("--kind"); ai["list"].add_argument("--name"); ai["list"].add_argument("--state")
-    for name in ("inspect", "dependencies", "publish"): ai[name].add_argument("resource_id")
+    for name in ("inspect", "dependencies", "publish", "revoke"): ai[name].add_argument("resource_id")
     ai["publish"].add_argument("--agent", required=True); ai["publish"].add_argument("--authorization", required=True)
+    ai["revoke"].add_argument("--agent", required=True)
+    ai["revoke"].add_argument("--authorization", required=True)
+    ai["revoke"].add_argument("--reason", required=True)
+    pins = group("ai-pin", "create inspect validate check-use".split())
+    for item in pins.values():
+        item.add_argument("--session", required=True); item.add_argument("--repo", default=".")
+    pins["create"].add_argument("--resource", action="append", required=True)
+    pins["validate"].add_argument("--resource")
+    pins["check-use"].add_argument("resource_id")
+    pins["check-use"].add_argument("--permission-action", choices=["READ", "EXECUTE"], default="READ")
     guard = group("guardrail", "list inspect effective coverage drift evaluate exception-request exception-list".split())
     guard["inspect"].add_argument("guardrail_id")
     guard["effective"].add_argument("--category")
@@ -62,6 +72,13 @@ def register(group):
     guard["exception-request"].add_argument("--reason", required=True)
 
 def execute(args, s: Storage):
+    if args.command == "ai-pin":
+        from acp.ai.pinning import ResourcePins
+        pins = ResourcePins(s, Path(args.repo))
+        if args.action == "create": return pins.pin(args.session, args.resource)
+        if args.action == "inspect": return pins.inspect(args.session)
+        if args.action == "validate": return pins.validate(args.session, args.resource)
+        return pins.check_use(args.session, args.resource_id, args.permission_action)
     if args.command == "role":
         from acp.roles.access import CATALOG, authorize
         if args.action == "catalog": return sorted(CATALOG)
@@ -108,6 +125,8 @@ def execute(args, s: Storage):
         if args.action == "list": return a.list(kind=args.kind, name=args.name, state=args.state)
         if args.action == "inspect": return a.inspect(args.resource_id)
         if args.action == "dependencies": return a.dependencies(args.resource_id)
+        if args.action == "revoke":
+            return a.revoke(args.resource_id, args.agent, args.authorization, args.reason)
         if args.action == "publish": return a.publish(args.resource_id, args.agent, args.authorization)
     if args.command == "guardrail":
         from acp.guardrails import effective

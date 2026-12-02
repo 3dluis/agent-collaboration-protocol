@@ -8,7 +8,7 @@ import re
 import tempfile
 import uuid
 
-from acp.core import audit, own_agent
+from acp.core import audit, event, own_agent
 from acp.storage import ACPError, Storage, digest, safe_id, utc
 
 KINDS = set("Agent Subagent AgentTeam Skill Tool Command MCPServer MCPMethod Prompt Workflow Hook Rule Guardrail Model KnowledgeBase Dataset Evaluation AgentHarness Policy ProviderAdapter ResourceTemplate".split())
@@ -88,11 +88,23 @@ class AIResources:
         return record
 
     def inspect(self, resource_id: str) -> dict:
-        record = self.s.read(f"ai/registry/{safe_id(resource_id)}.json")
-        raw = Path(record["path"]).read_bytes()
+        resource_id = safe_id(resource_id)
+        record = self.s.read(f"ai/registry/{resource_id}.json")
+        if record.get("kind") not in KINDS or record.get("resource_id") != resource_id:
+            raise ACPError("AI resource registry entry invalid", 5)
+        path = Path(record["path"])
+        expected = self.repo / ".ai" / "resources" / record["kind"] / (resource_id + ".json")
+        if path != expected or path.is_symlink() or path.resolve() != expected:
+            raise ACPError("AI resource declaration path changed", 5)
+        raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != record["sha256"]:
             raise ACPError("AI resource declaration changed", 3)
-        return {**record, "declaration": validate_manifest(json.loads(raw))}
+        declaration = validate_manifest(json.loads(raw))
+        if (declaration["metadata"]["id"] != resource_id
+                or declaration["metadata"]["version"] != record["version"]
+                or declaration["kind"] != record["kind"]):
+            raise ACPError("AI resource declaration differs from index", 5)
+        return {**record, "declaration": declaration}
 
     def list(self, *, kind: str | None = None, name: str | None = None, state: str | None = None) -> list[dict]:
         return [x for x in self.s.list("ai/registry") if (kind is None or x["kind"] == kind)
@@ -133,4 +145,29 @@ class AIResources:
             result = self.s.mutate(f"ai/registry/{safe_id(resource_id)}.json",
                                    lambda x: {**x, "state": "PUBLISHED", "published_at": utc()})
         audit(self.s, actor, "ai.resource.publish", "ok", resource_id=resource_id)
+        return result
+
+    def revoke(self, resource_id: str, actor: str, authorization_id: str,
+               reason: str) -> dict:
+        own_agent(self.s, actor)
+        if not isinstance(reason, str) or not reason.strip():
+            raise ACPError("AI resource revocation reason required")
+        from acp.execution.gate import ExecutionGate
+        ExecutionGate(self.s).validate(authorization_id, actor, "ai.revoke", resource_id)
+        with self.s.guard("ai-registry"):
+            current = self.inspect(resource_id)
+            if current["state"] not in ("PUBLISHED", "ACTIVE"):
+                raise ACPError("AI resource is not active for revocation", 3)
+            result = self.s.mutate(f"ai/registry/{safe_id(resource_id)}.json",
+                                   lambda x: {**x, "state": "REVOKED", "revoked_at": utc(),
+                                              "revocation_reason": reason,
+                                              "revocation_authorization_id": authorization_id})
+            rid = str(uuid.uuid4())
+            self.s.publish(f"ai/revocations/{rid}.json", {
+                "revocation_id": rid, "resource_id": resource_id,
+                "version": result["version"], "sha256": result["sha256"],
+                "authorization_id": authorization_id, "actor": actor,
+                "reason": reason, "at": utc()})
+        event(self.s, "AI_RESOURCE_REVOKED", resource_id=resource_id)
+        audit(self.s, actor, "ai.resource.revoke", "ok", resource_id=resource_id)
         return result

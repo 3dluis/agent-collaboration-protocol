@@ -77,6 +77,7 @@ LAYOUT = (
     "consistency/database-changes",
     "consistency/dependency-assessments",
     "consistency/plan-ledgers",
+    "consistency/ai-pins",
 )
 
 class ACPError(Exception):

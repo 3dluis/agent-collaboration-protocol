@@ -390,23 +390,35 @@
       "existing_coverage": [
         "acp/ai/resources.py"
       ],
-      "implemented_solution": [],
+      "implemented_solution": [
+        "acp/ai/pinning.py",
+        "acp/ai/resources.py",
+        "acp/consistency/preflight.py"
+      ],
       "components": [
-        "acp/ai/resources.py"
+        "acp/ai/pinning.py",
+        "acp/ai/resources.py",
+        "acp/consistency/preflight.py"
       ],
       "skills": [],
       "guardrails": [],
       "quality_gates": [
         "QG-CHANGE"
       ],
-      "enforcement_mode": "UNVERIFIED",
-      "tests_executed": [],
-      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
-      "evidence": [],
-      "limitations": "No session lockfile or revocation-at-use gate",
-      "residual_risk": "HIGH",
-      "pending_activities": "Bind resource versions per session and revalidate revocations",
-      "implementation_status": "PENDING",
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_roles_ai_qa.py::test_ai_pins_revalidate_transitive_revocation_and_session_scope",
+        "tests/test_roles_ai_qa.py::test_ai_pin_rejects_unpublished_and_tampered_declaration"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_roles_ai_qa.py::test_ai_pins_revalidate_transitive_revocation_and_session_scope",
+        "tests/test_roles_ai_qa.py::test_ai_pin_rejects_unpublished_and_tampered_declaration"
+      ],
+      "limitations": "Pin and revocation checks apply only through ACP-controlled CLI/SDK/preflight; positive revocation authorization is simulated; one version per resource ID and no provider-native execution interception",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add multi-version registry and provider/host gateway enforcement, then validate real approvals and revocation races",
+      "implementation_status": "TESTED_UNIT",
       "dependencies": [],
       "priority": "MEDIUM"
     },

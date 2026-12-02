@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP CIRP AI resource session pins",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "session_id", "principal", "repo", "roots", "resources", "created_at", "sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "principal": {"type": "string", "minLength": 1},
+    "repo": {"type": "string", "minLength": 1},
+    "roots": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "resources": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "additionalProperties": false,
+      "required": ["resource_id", "kind", "version", "sha256", "dependencies"],
+      "properties": {
+        "resource_id": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }},
+    "created_at": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

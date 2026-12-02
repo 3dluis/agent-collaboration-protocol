@@ -26,6 +26,18 @@ def run(s: Storage, session_id: str, operation: str, *, workspace_id: str | None
         health = control_health(s)
         add("control_plane", "PASS" if health["state"] == "HEALTHY" else "FAIL",
             health["state"] + ": " + ", ".join(health["reasons"]))
+        try:
+            pinned = s.read(f"consistency/ai-pins/{safe_id(session_id)}.json")
+        except ACPError as exc:
+            if exc.code != 3: add("ai_resource_pins", "FAIL", str(exc))
+        else:
+            try:
+                from pathlib import Path
+                from acp.ai.pinning import ResourcePins
+                ResourcePins(s, Path(pinned["repo"])).validate(session_id)
+                add("ai_resource_pins", "PASS", "pinned versions and revocations current")
+            except (ACPError, KeyError, OSError, ValueError) as exc:
+                add("ai_resource_pins", "FAIL", str(exc))
     session = None
     try:
         session = s.read(f"sessions/{safe_id(session_id)}.json")

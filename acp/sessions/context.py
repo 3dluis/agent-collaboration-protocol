@@ -1,7 +1,8 @@
 """Compact, verifiable collaboration context without private conversation history."""
+from pathlib import Path
 from acp.core import Registry, identity
 from acp.identity.authorization import require_owner
-from acp.storage import Storage, digest, safe_id
+from acp.storage import ACPError, Storage, digest, safe_id
 
 def snapshot(s: Storage, session_id: str) -> dict:
     session = s.read(f"sessions/{safe_id(session_id)}.json")
@@ -45,5 +46,18 @@ def snapshot(s: Storage, session_id: str) -> dict:
     result["effective_instructions"] = Instructions(s).effective(session_id)
     result["active_case_id"] = session.get("active_case_id")
     result["authorized_case_ids"] = Cases(s).for_session(session)
+    try:
+        pinned = s.read(f"consistency/ai-pins/{safe_id(session_id)}.json")
+    except ACPError as exc:
+        result["ai_pins"] = {"state": "NOT_CONFIGURED" if exc.code == 3 else "INVALIDATED",
+                             "resources": []}
+    else:
+        from acp.ai.pinning import ResourcePins
+        try:
+            ResourcePins(s, Path(pinned["repo"])).validate(session_id)
+            state = "CURRENT"
+        except (ACPError, KeyError, OSError, ValueError):
+            state = "INVALIDATED"
+        result["ai_pins"] = {"state": state, "resources": sorted(pinned.get("resources", {}))}
     result["sha256"] = digest(result)
     return result
