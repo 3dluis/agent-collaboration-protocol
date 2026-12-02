@@ -50,23 +50,35 @@
       "existing_coverage": [
         "acp/artifacts/registry.py"
       ],
-      "implemented_solution": [],
+      "implemented_solution": [
+        "acp/consistency/architecture.py",
+        "acp/integration/quality_gate.py"
+      ],
       "components": [
-        "acp/artifacts/registry.py"
+        "acp/consistency/architecture.py",
+        "acp/integration/quality_gate.py"
       ],
       "skills": [],
       "guardrails": [],
       "quality_gates": [
-        "QG-CASE"
+        "QG-INTEGRATION"
       ],
-      "enforcement_mode": "UNVERIFIED",
-      "tests_executed": [],
-      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
-      "evidence": [],
-      "limitations": "No architecture fitness parser or validated language adapters",
-      "residual_risk": "HIGH",
-      "pending_activities": "Implement executable architecture rules and review fallback",
-      "implementation_status": "PENDING",
+      "enforcement_mode": "CONTROLLED_CLI_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_architecture_fitness_blocks_forbidden_import_and_syntax_drift",
+        "tests/test_consistency.py::test_architecture_rule_change_requires_approval",
+        "tests/test_accc.py::test_merge_queue_blocks_architecture_rule_violation"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_architecture_fitness_blocks_forbidden_import_and_syntax_drift",
+        "tests/test_consistency.py::test_architecture_rule_change_requires_approval",
+        "tests/test_accc.py::test_merge_queue_blocks_architecture_rule_violation"
+      ],
+      "limitations": "Only static Python imports in changed files matching configured rules; absent rules yield NOT_APPLICABLE; dynamic imports, non-Python languages and semantic architecture changes need review",
+      "residual_risk": "MEDIUM",
+      "pending_activities": "Add language adapters, ADR approval workflow and broader architecture fitness checks",
+      "implementation_status": "TESTED_INTEGRATION",
       "dependencies": [],
       "priority": "MEDIUM"
     },

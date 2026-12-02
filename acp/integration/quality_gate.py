@@ -51,6 +51,14 @@ def execute(s: Storage, entry: dict, *, require_review: bool = True) -> dict:
     except (ACPError, KeyError, OSError, ValueError):
         dependency_assessment = {"passed": False, "result": "UNVERIFIABLE"}
         checks["dependency_governance"] = False
+    try:
+        from acp.consistency.architecture import evaluate_candidate as architecture_check
+        architecture = architecture_check(Path(workspace["source_repo"]),
+                                          workspace["base_commit"], source_now, target_now)
+        checks["architecture_fitness"] = architecture["passed"]
+    except (ACPError, KeyError, OSError, ValueError):
+        architecture = {"passed": False, "result": "UNVERIFIABLE"}
+        checks["architecture_fitness"] = False
     semantic_reports = []
     for file in changed:
         def content(oid):
@@ -136,5 +144,6 @@ def execute(s: Storage, entry: dict, *, require_review: bool = True) -> dict:
     return {"passed": all(checks.values()), "checks": checks, "changed_files": changed,
             "functional_preservation": functional_findings,
             "dependency_assessment": dependency_assessment,
+            "architecture_fitness": architecture,
             "semantic": semantic_reports, "test_integrity": integrity_reports,
             "source_oid": source_now, "target_oid": target_now, "merge": merge}

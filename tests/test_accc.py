@@ -274,6 +274,29 @@ class ACCCTest(unittest.TestCase):
             environments=["test"], tests=["synthetic test"], evidence=["synthetic review"])
         self.assertTrue(MergeQueue(self.s).validate(queue["queue_id"])["checks"]["dependency_governance"])
 
+    def test_merge_queue_blocks_architecture_rule_violation(self):
+        from acp.integration.merge_queue import MergeQueue
+        rules = self.repo / ".ai/architecture/rules.json"
+        rules.parent.mkdir(parents=True)
+        rules.write_text(json.dumps({"apiVersion": "acp.cirp/v1", "kind": "ArchitectureFitness",
+                                     "rules": [{"id": "NO-DIRECT-DB", "source_glob": "src/*.py",
+                                                "forbidden_imports": ["database.direct"]}]}))
+        git(self.repo, "add", ".ai/architecture/rules.json")
+        git(self.repo, "commit", "-qm", "architecture policy")
+        base = git(self.repo, "rev-parse", "HEAD")
+        git(self.repo, "branch", "integration", base)
+        workspace = self.workspaces.create(self.a["session_id"], self.ta["task_id"])
+        manifest = Manifests(self.s).propose(self.a["session_id"], self.ta["task_id"],
+                                              workspace["workspace_id"], "direct DB import",
+                                              {"files": ["src/m.py"]})
+        tree = Path(workspace["path"])
+        (tree / "src/m.py").write_text("import database.direct\n")
+        git(tree, "add", "src/m.py"); git(tree, "commit", "-qm", "direct DB import")
+        queue = MergeQueue(self.s).enqueue(manifest["changeset_id"], self.a["agent_id"], "integration")
+        report = MergeQueue(self.s).validate(queue["queue_id"])
+        self.assertFalse(report["checks"]["architecture_fitness"])
+        self.assertEqual("NO-DIRECT-DB", report["architecture_fitness"]["violations"][0]["rule_id"])
+
     def test_merge_queue_blocks_foreign_owned_resource(self):
         from acp.consistency.ownership import Ownership
         from acp.integration.merge_queue import MergeQueue

@@ -25,6 +25,7 @@ from acp.consistency.database import DatabaseChanges, object_id
 from acp.consistency.dependencies import DependencyAssessments
 from acp.consistency.environment import capture as capture_environment, compare as compare_environment
 from acp.consistency.plan_ledger import PlanLedger
+from acp.consistency.architecture import evaluate_candidate as architecture_check
 from acp.artifacts.manifest import build as artifact_manifest
 from acp.sessions.bootstrap import start as start_session
 from acp.storage import ACPError, Storage
@@ -553,3 +554,33 @@ class ConsistencyVectorTest(unittest.TestCase):
         second = {"id": "B", "phase": "build", "description": "second", "task_id": "T2",
                   "dependencies": ["A"], "acceptance": "done", "deliverables": ["b"]}
         with self.assertRaises(ACPError): PlanLedger._steps([first, second])
+
+    def test_architecture_fitness_blocks_forbidden_import_and_syntax_drift(self):
+        rules = self.repo / ".ai/architecture/rules.json"
+        rules.parent.mkdir(parents=True)
+        rules.write_text(json.dumps({"apiVersion": "acp.cirp/v1", "kind": "ArchitectureFitness",
+                                     "rules": [{"id": "API-DB", "source_glob": "src/*.py",
+                                                "forbidden_imports": ["acp.database"]}]}))
+        self.git("add", ".ai/architecture/rules.json"); self.git("commit", "-qm", "rules")
+        base = self.git("rev-parse", "HEAD")
+        (self.repo / "src/a.py").write_text("import acp.database.driver\n")
+        self.git("add", "src/a.py"); self.git("commit", "-qm", "violating import")
+        source = self.git("rev-parse", "HEAD")
+        report = architecture_check(self.repo, base, source, base)
+        self.assertFalse(report["passed"])
+        self.assertEqual("API-DB", report["violations"][0]["rule_id"])
+        (self.repo / "src/a.py").write_text("def broken(:\n")
+        self.git("add", "src/a.py"); self.git("commit", "-qm", "invalid Python")
+        self.assertEqual("UNVERIFIABLE", architecture_check(
+            self.repo, base, self.git("rev-parse", "HEAD"), base)["result"])
+
+    def test_architecture_rule_change_requires_approval(self):
+        base = self.git("rev-parse", "HEAD")
+        rules = self.repo / ".ai/architecture/rules.json"
+        rules.parent.mkdir(parents=True)
+        rules.write_text(json.dumps({"apiVersion": "acp.cirp/v1", "kind": "ArchitectureFitness",
+                                     "rules": []}))
+        self.git("add", ".ai/architecture/rules.json"); self.git("commit", "-qm", "rule change")
+        report = architecture_check(self.repo, base, self.git("rev-parse", "HEAD"), base)
+        self.assertFalse(report["passed"])
+        self.assertEqual("REQUIRE_APPROVAL", report["result"])

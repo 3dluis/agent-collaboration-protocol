@@ -51,6 +51,11 @@ def parser() -> argparse.ArgumentParser:
     for name in ("implemented", "verify"):
         item = pl.add_parser(name); item.add_argument("case_id"); item.add_argument("step_id")
         item.add_argument("--session", required=True)
+    arch = sub.add_parser("architecture").add_subparsers(dest="action", required=True)
+    arch_check = arch.add_parser("check")
+    for arg in ("base", "source", "target"):
+        arch_check.add_argument(arg)
+    arch_check.add_argument("--repo")
     cp = sub.add_parser("control-plane").add_subparsers(dest="action", required=True)
     cp.add_parser("status")
     dg = sub.add_parser("dependency-graph").add_subparsers(dest="action", required=True)
@@ -422,6 +427,9 @@ def execute(args, s: Storage):
                 manifest["apiVersion"] != "acp.cirp/v1" or manifest["kind"] != "ImplementationPlan":
             raise ACPError("invalid implementation plan contract")
         return ledger.register(args.case_id, args.session, manifest["steps"])
+    if cmd == "architecture":
+        from acp.consistency.architecture import evaluate_candidate
+        return evaluate_candidate(Path(args.repo or Path.cwd()), args.base, args.source, args.target)
     if cmd == "namespace":
         from acp.consistency.namespaces import Namespaces
         n = Namespaces(s)
