@@ -26,6 +26,7 @@ from acp.consistency.dependencies import DependencyAssessments
 from acp.consistency.environment import capture as capture_environment, compare as compare_environment
 from acp.consistency.plan_ledger import PlanLedger
 from acp.consistency.architecture import evaluate_candidate as architecture_check
+from acp.consistency.semantic_alignment import SemanticAlignment
 from acp.artifacts.manifest import build as artifact_manifest
 from acp.sessions.bootstrap import start as start_session
 from acp.storage import ACPError, Storage
@@ -94,6 +95,44 @@ class ConsistencyVectorTest(unittest.TestCase):
         self.plane = ProjectStateVector(self.s, self.repo)
 
     def tearDown(self): self.temp.cleanup()
+
+    def test_semantic_alignment_flags_material_difference_and_stale_baseline(self):
+        first = create_session(self.s, "CODEX", project="P")["session_id"]
+        second = create_session(self.s, "CLAUDE", project="P")["session_id"]
+        claims = {"requirements": ["R1"], "actors": ["customer"],
+                  "behaviors": ["show balance"], "assumptions": [],
+                  "constraints": [], "acceptance_criteria": ["balance visible"],
+                  "questions": [], "dependencies": [], "decisions": []}
+        alignment = SemanticAlignment(self.s)
+        alignment.submit(first, "R1", "a" * 64, claims)
+        alignment.submit(second, "R1", "a" * 64, claims)
+        self.assertEqual("ALIGNED_STRUCTURALLY", alignment.compare(first, "R1")["status"])
+        updated = {**claims, "behaviors": ["hide balance"]}
+        alignment.submit(second, "R1", "a" * 64, updated)
+        result = alignment.compare(first, "R1")
+        self.assertEqual("REVIEW_REQUIRED", result["status"])
+        self.assertIn("behaviors", result["differences"][0]["fields"])
+        conflict = alignment.reconcile(first, "R1")
+        self.assertEqual(conflict["conflict_id"], alignment.reconcile(first, "R1")["conflict_id"])
+        self.assertEqual(1, len(self.s.list("consistency/semantic-conflicts")))
+        alignment.submit(second, "R1", "b" * 64, claims)
+        result = alignment.compare(first, "R1")
+        self.assertIn("requirements_sha256", result["differences"][0]["fields"])
+
+    def test_semantic_alignment_rejects_invalid_claims_and_tampering(self):
+        sid = create_session(self.s, "CODEX", project="P")["session_id"]
+        alignment = SemanticAlignment(self.s)
+        claims = {"requirements": ["R1"], "actors": [], "behaviors": ["show balance"],
+                  "assumptions": [], "constraints": [], "acceptance_criteria": ["visible"],
+                  "questions": [], "dependencies": [], "decisions": []}
+        with self.assertRaises(ACPError):
+            alignment.submit(sid, "R1", "bad", claims)
+        with self.assertRaises(ACPError):
+            alignment.submit(sid, "R1", "a" * 64, {**claims, "behaviors": []})
+        record = alignment.submit(sid, "R1", "a" * 64, claims)
+        path = f"consistency/interpretations/{record['interpretation_id']}.json"
+        self.s.mutate(path, lambda item: {**item, "requirements_sha256": "b" * 64})
+        with self.assertRaises(ACPError): alignment.compare(sid, "R1")
 
     def test_selective_invalidation_and_policy_epoch(self):
         saved = self.plane.capture(dependencies=["file:src/a.py", "policy:core"])

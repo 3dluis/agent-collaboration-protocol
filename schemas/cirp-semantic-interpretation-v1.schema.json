@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-semantic-interpretation-v1.schema.json",
+  "title": "ACP CIRP semantic interpretation claims v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirements", "actors", "behaviors", "assumptions", "constraints", "acceptance_criteria", "questions", "dependencies", "decisions"],
+  "properties": {
+    "requirements": {"$ref": "#/$defs/claims"},
+    "actors": {"$ref": "#/$defs/claims"},
+    "behaviors": {"$ref": "#/$defs/claims"},
+    "assumptions": {"$ref": "#/$defs/claims"},
+    "constraints": {"$ref": "#/$defs/claims"},
+    "acceptance_criteria": {"$ref": "#/$defs/claims"},
+    "questions": {"$ref": "#/$defs/claims"},
+    "dependencies": {"$ref": "#/$defs/claims"},
+    "decisions": {"$ref": "#/$defs/claims"}
+  },
+  "$defs": {
+    "claims": {"type": "array", "maxItems": 100, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 2000}}
+  }
+}

@@ -1,0 +1,7 @@
+# R12: alineación semántica estructurada
+
+`acp semantic-alignment submit SCOPE --session SESSION --requirements-sha256 HASH --manifest claims.json` publica una interpretación inmutable. El manifiesto debe cumplir `schemas/cirp-semantic-interpretation-v1.schema.json` y contener requisitos, actores, comportamientos, supuestos, restricciones, criterios de aceptación, preguntas, dependencias y decisiones. El hash identifica la versión de requisitos que el agente dice haber consultado; ACP todavía no verifica su procedencia contra un artefacto aprobado.
+
+`acp semantic-alignment compare SCOPE --session SESSION` compara la última interpretación de cada sesión para un proyecto, ámbito y caso. `reconcile` persiste un conflicto idempotente y emite `SEMANTIC_ALIGNMENT_CONFLICT` cuando difieren los campos o el hash de requisitos. Use `--case CASE` para limitar el alcance al caso autorizado. Ninguno de estos comandos aprueba una interpretación o resuelve la discrepancia. La revisión corresponde al analista o autoridad competente.
+
+La comparación es textual y determinista: igualdad estructural no demuestra equivalencia funcional, y una diferencia editorial puede producir un candidato de revisión. Aún falta vincular conflictos abiertos a QG-CASE, enrutar decisiones de autoridad y verificar los hashes contra OpenSpec o requisitos aprobados. Las pruebas actuales se ejecutan localmente con dos sesiones del mismo usuario del sistema operativo, una etiquetada CODEX y otra CLAUDE; no prueban interoperabilidad nativa de proveedores ni usuarios independientes.

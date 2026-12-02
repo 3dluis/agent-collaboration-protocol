@@ -73,6 +73,16 @@ def parser() -> argparse.ArgumentParser:
     cap_list = cap.add_parser("list"); cap_list.add_argument("--repo")
     cap_inspect = cap.add_parser("inspect")
     cap_inspect.add_argument("capability_id"); cap_inspect.add_argument("--repo")
+    sem = sub.add_parser("semantic-alignment").add_subparsers(dest="action", required=True)
+    sem_submit = sem.add_parser("submit")
+    sem_submit.add_argument("scope_id"); sem_submit.add_argument("--session", required=True)
+    sem_submit.add_argument("--requirements-sha256", required=True)
+    sem_submit.add_argument("--manifest", required=True)
+    sem_submit.add_argument("--case")
+    for name in ("compare", "reconcile"):
+        sem_compare = sem.add_parser(name)
+        sem_compare.add_argument("scope_id"); sem_compare.add_argument("--session", required=True)
+        sem_compare.add_argument("--case")
     cap_assess = cap.add_parser("assess-removals")
     cap_assess.add_argument("base"); cap_assess.add_argument("candidate"); cap_assess.add_argument("--repo")
     own = sub.add_parser("ownership").add_subparsers(dest="action", required=True)
@@ -364,6 +374,15 @@ def execute(args, s: Storage):
         if action == "list": return registry.list()
         if action == "inspect": return registry.inspect(args.capability_id)
         return registry.protected_removals(args.base, args.candidate)
+    if cmd == "semantic-alignment":
+        from acp.consistency.semantic_alignment import SemanticAlignment
+        manager = SemanticAlignment(s)
+        if action == "submit":
+            return manager.submit(args.session, args.scope_id, args.requirements_sha256,
+                                  json.loads(Path(args.manifest).read_text()), case_id=args.case)
+        if action == "reconcile":
+            return manager.reconcile(args.session, args.scope_id, case_id=args.case)
+        return manager.compare(args.session, args.scope_id, case_id=args.case)
     if cmd == "ownership":
         from acp.consistency.ownership import Ownership
         registry = Ownership(s, Path(args.repo or Path.cwd()))

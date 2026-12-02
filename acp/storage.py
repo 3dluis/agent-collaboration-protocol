@@ -78,6 +78,7 @@ LAYOUT = (
     "consistency/dependency-assessments",
     "consistency/plan-ledgers",
     "consistency/ai-pins",
+    "consistency/interpretations", "consistency/semantic-conflicts",
 )
 
 class ACPError(Exception):
