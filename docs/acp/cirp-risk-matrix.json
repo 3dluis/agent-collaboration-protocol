@@ -320,23 +320,37 @@
       "existing_coverage": [
         "acp/checkpoints/manager.py"
       ],
-      "implemented_solution": [],
+      "implemented_solution": [
+        "acp/consistency/generated_artifacts.py",
+        "acp/integration/quality_gate.py"
+      ],
       "components": [
-        "acp/checkpoints/manager.py"
+        "acp/consistency/generated_artifacts.py",
+        "acp/integration/quality_gate.py"
       ],
       "skills": [],
       "guardrails": [],
       "quality_gates": [
-        "QG-CHANGE"
+        "QG-INTEGRATION"
       ],
-      "enforcement_mode": "UNVERIFIED",
-      "tests_executed": [],
-      "test_results": "NOT_EXECUTED_FOR_THIS_RISK",
-      "evidence": [],
-      "limitations": "Checkpoint preservation does not prove generator reproducibility",
+      "enforcement_mode": "PARTIAL_GATE_LOCAL",
+      "tests_executed": [
+        "tests/test_consistency.py::test_binary_candidate_requires_provenance_and_exact_git_inputs",
+        "tests/test_consistency.py::test_binary_overwrite_requires_verified_prior_checkpoint",
+        "tests/test_accc.py::test_merge_queue_requires_binary_provenance_and_independent_review",
+        "tests/test_accc.py::test_binary_overwrite_accepts_verified_checkpoint_from_workspace"
+      ],
+      "test_results": "PASS_LOCAL",
+      "evidence": [
+        "tests/test_consistency.py::test_binary_candidate_requires_provenance_and_exact_git_inputs",
+        "tests/test_consistency.py::test_binary_overwrite_requires_verified_prior_checkpoint",
+        "tests/test_accc.py::test_merge_queue_requires_binary_provenance_and_independent_review",
+        "tests/test_accc.py::test_binary_overwrite_accepts_verified_checkpoint_from_workspace"
+      ],
+      "limitations": "Only Git-classified binary changes in controlled Merge Queue; generator, owner and parameter hash are declarations, not verified reproducibility; custom binary formats and pre-write preservation remain uncovered",
       "residual_risk": "HIGH",
-      "pending_activities": "Record generators, parameters, owners and hashes",
-      "implementation_status": "PARTIALLY_ENFORCED",
+      "pending_activities": "Add configured protected formats, verified generator execution, pre-write checkpoint gate and server-side bypass tests",
+      "implementation_status": "TESTED_INTEGRATION",
       "dependencies": [],
       "priority": "MEDIUM"
     },

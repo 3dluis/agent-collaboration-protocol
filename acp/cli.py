@@ -115,6 +115,21 @@ def parser() -> argparse.ArgumentParser:
     for arg in ("base", "source", "target"):
         dep_val.add_argument(arg)
     dep_val.add_argument("--session", required=True); dep_val.add_argument("--repo")
+    ga = sub.add_parser("generated-artifact").add_subparsers(dest="action", required=True)
+    gar = ga.add_parser("record")
+    gar.add_argument("--session", required=True)
+    for arg in ("base", "source", "target"):
+        gar.add_argument(arg)
+    gar.add_argument("--generator", required=True)
+    gar.add_argument("--generator-version", required=True)
+    gar.add_argument("--owner", required=True)
+    gar.add_argument("--parameters-sha256", required=True)
+    gar.add_argument("--source-file", action="append", default=[])
+    gar.add_argument("--checkpoint"); gar.add_argument("--repo")
+    gav = ga.add_parser("validate")
+    for arg in ("base", "source", "target"):
+        gav.add_argument(arg)
+    gav.add_argument("--session", required=True); gav.add_argument("--repo")
     env = sub.add_parser("environment").add_subparsers(dest="action", required=True)
     ec = env.add_parser("fingerprint"); ec.add_argument("--repo")
     ev = env.add_parser("compare"); ev.add_argument("fingerprint")
@@ -429,6 +444,15 @@ def execute(args, s: Storage):
                                  document["base"], document["source"], document["target"],
                                  **{k: v for k, v in document.items() if k not in
                                     {"apiVersion", "kind", "assessment_id", "base", "source", "target"}})
+    if cmd == "generated-artifact":
+        from acp.consistency.generated_artifacts import GeneratedArtifacts
+        artifacts = GeneratedArtifacts(s, Path(args.repo or Path.cwd()))
+        if action == "validate":
+            return artifacts.validate_candidate(args.base, args.source, args.target, args.session)
+        return artifacts.record(args.session, args.base, args.source, args.target,
+                                generator=args.generator, generator_version=args.generator_version,
+                                owner=args.owner, parameters_sha256=args.parameters_sha256,
+                                sources=args.source_file, checkpoint_id=args.checkpoint)
     if cmd == "environment":
         from acp.consistency.environment import capture, compare
         repo = Path(args.repo or Path.cwd())

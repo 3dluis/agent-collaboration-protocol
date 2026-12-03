@@ -227,6 +227,58 @@ class ACCCTest(unittest.TestCase):
         self.assertFalse(MergeQueue(self.s).validate(stale["queue_id"])["checks"]["target_unchanged"])
         with self.assertRaises(ACPError): MergeQueue(self.s).execute(stale["queue_id"], self.a["agent_id"])
 
+    def test_merge_queue_requires_binary_provenance_and_independent_review(self):
+        from acp.consistency.generated_artifacts import GeneratedArtifacts
+        from acp.core import Reviews
+        from acp.integration.merge_queue import MergeQueue
+        base = git(self.repo, "rev-parse", "HEAD")
+        git(self.repo, "branch", "integration", base)
+        workspace = self.workspaces.create(self.a["session_id"], self.ta["task_id"])
+        manifest = Manifests(self.s).propose(self.a["session_id"], self.ta["task_id"],
+                                              workspace["workspace_id"], "binary image",
+                                              {"files": ["image.bin"]})
+        worktree = Path(workspace["path"])
+        (worktree / "image.bin").write_bytes(b"image\x00v1\xff")
+        git(worktree, "add", "image.bin"); git(worktree, "commit", "-qm", "binary image")
+        source = git(worktree, "rev-parse", "HEAD")
+        queue = MergeQueue(self.s).enqueue(manifest["changeset_id"], self.a["agent_id"],
+                                          "integration", fences={})
+        initial = MergeQueue(self.s).validate(queue["queue_id"])
+        self.assertFalse(initial["checks"]["binary_provenance"])
+        GeneratedArtifacts(self.s, self.repo).record(
+            self.a["session_id"], base, source, base, generator="image-tool",
+            generator_version="1", owner="team-ui", parameters_sha256="a" * 64, sources=[])
+        after_record = MergeQueue(self.s).validate(queue["queue_id"])
+        self.assertTrue(after_record["checks"]["binary_provenance"])
+        self.assertFalse(after_record["checks"]["binary_review"])
+        review = Reviews(self.s).request(self.a["agent_id"], "binary image", source,
+                                         self.b["agent_id"])
+        Reviews(self.s).submit(review["review_id"], self.b["agent_id"], "APPROVED", source)
+        self.s.mutate(f"merge-queues/{queue['queue_id']}.json",
+                      lambda item: {**item, "review_id": review["review_id"]})
+        self.assertTrue(MergeQueue(self.s).validate(queue["queue_id"])["checks"]["binary_review"])
+
+    def test_binary_overwrite_accepts_verified_checkpoint_from_workspace(self):
+        from acp.checkpoints.manager import Checkpoints
+        from acp.consistency.generated_artifacts import GeneratedArtifacts
+        (self.repo / "image.bin").write_bytes(b"image\x00v1\xff")
+        git(self.repo, "add", "image.bin"); git(self.repo, "commit", "-qm", "original image")
+        base = git(self.repo, "rev-parse", "HEAD")
+        workspace = self.workspaces.create(self.a["session_id"], self.ta["task_id"])
+        checkpoint = Checkpoints(self.s).create(workspace["workspace_id"], self.a["session_id"],
+                                                reason="before binary update")
+        worktree = Path(workspace["path"])
+        (worktree / "image.bin").write_bytes(b"image\x00v2\xff")
+        git(worktree, "add", "image.bin"); git(worktree, "commit", "-qm", "updated image")
+        source = git(worktree, "rev-parse", "HEAD")
+        ledger = GeneratedArtifacts(self.s, self.repo)
+        record = ledger.record(self.a["session_id"], base, source, base,
+                               generator="image-tool", generator_version="1",
+                               owner="team-ui", parameters_sha256="a" * 64,
+                               sources=[], checkpoint_id=checkpoint["checkpoint_id"])
+        self.assertEqual(record["record_id"],
+                         ledger.validate_candidate(base, source, base, self.a["session_id"])["record_id"])
+
     def test_merge_queue_blocks_registered_capability_removal(self):
         from acp.consistency.capabilities import FunctionalCapabilities
         from acp.integration.merge_queue import MergeQueue

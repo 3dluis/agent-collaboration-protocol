@@ -79,6 +79,7 @@ LAYOUT = (
     "consistency/plan-ledgers",
     "consistency/ai-pins",
     "consistency/interpretations", "consistency/semantic-conflicts",
+    "consistency/generated-artifacts",
 )
 
 class ACPError(Exception):

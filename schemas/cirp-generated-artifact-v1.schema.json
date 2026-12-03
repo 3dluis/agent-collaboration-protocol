@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acp.local/schemas/cirp-generated-artifact-v1.schema.json",
+  "title": "ACP CIRP generated binary artifact provenance v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "session_id", "principal", "base_oid", "source_oid", "target_oid", "files", "generator", "generator_version", "owner", "parameters_sha256", "sources", "checkpoint_id", "created_at", "integrity_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_id": {"type": "string", "format": "uuid"},
+    "session_id": {"type": "string", "minLength": 1},
+    "principal": {"type": "string", "minLength": 1},
+    "base_oid": {"$ref": "#/$defs/oid"},
+    "source_oid": {"$ref": "#/$defs/oid"},
+    "target_oid": {"$ref": "#/$defs/oid"},
+    "files": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "additionalProperties": false, "required": ["before", "after"],
+      "properties": {"before": {"$ref": "#/$defs/blob"}, "after": {"$ref": "#/$defs/blob"}}
+    }},
+    "generator": {"type": "string", "minLength": 1, "maxLength": 200},
+    "generator_version": {"type": "string", "minLength": 1, "maxLength": 200},
+    "owner": {"type": "string", "minLength": 1, "maxLength": 200},
+    "parameters_sha256": {"$ref": "#/$defs/sha256"},
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sha256"}},
+    "checkpoint_id": {"type": ["string", "null"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "integrity_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "blob": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"const": "DELETED"}]},
+    "oid": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}
+  }
+}

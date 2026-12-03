@@ -227,4 +227,6 @@ Implementar R09, R12, R14–R16, R18, R20–R22, R24–R25 y R27 según la matri
 ### Fase 52. CIRP: validación distribuida
 R12 ya registra interpretaciones estructuradas por sesión, compara afirmaciones y persiste discrepancias para revisión. La comparación textual no resuelve equivalencia semántica y aún falta vincular los conflictos a QG-CASE y a decisiones de autoridad. La referencia a R12 en la fase 51 conserva esa brecha de integración.
 
+R09 inspecciona binarios detectados por Git, vincula procedencia a los commits exactos y requiere checkpoint para sobreescrituras y revisión independiente en la Merge Queue. Faltan detección de formatos propios, comprobación de generadores y barrera previa a la escritura. Consultar [R09](generated-artifacts.md).
+
 Ejecutar pruebas con usuarios OS independientes, Linux/Windows, NFS/SMB, Azure DevOps y cada proveedor de agente. Mantener evidencia separada de simulaciones locales. Estado: pendiente de entorno.

@@ -27,6 +27,7 @@ from acp.consistency.environment import capture as capture_environment, compare 
 from acp.consistency.plan_ledger import PlanLedger
 from acp.consistency.architecture import evaluate_candidate as architecture_check
 from acp.consistency.semantic_alignment import SemanticAlignment
+from acp.consistency.generated_artifacts import GeneratedArtifacts, binary_files
 from acp.artifacts.manifest import build as artifact_manifest
 from acp.sessions.bootstrap import start as start_session
 from acp.storage import ACPError, Storage
@@ -133,6 +134,37 @@ class ConsistencyVectorTest(unittest.TestCase):
         path = f"consistency/interpretations/{record['interpretation_id']}.json"
         self.s.mutate(path, lambda item: {**item, "requirements_sha256": "b" * 64})
         with self.assertRaises(ACPError): alignment.compare(sid, "R1")
+
+    def test_binary_candidate_requires_provenance_and_exact_git_inputs(self):
+        sid = create_session(self.s, "CODEX", project="P")["session_id"]
+        base = self.git("rev-parse", "HEAD")
+        (self.repo / "image.bin").write_bytes(b"image\x00v1\xff")
+        self.git("add", "image.bin"); self.git("commit", "-qm", "binary candidate")
+        source = self.git("rev-parse", "HEAD")
+        ledger = GeneratedArtifacts(self.s, self.repo)
+        self.assertIn("image.bin", binary_files(self.repo, base, source))
+        self.assertFalse(ledger.validate_candidate(base, source, base, sid)["passed"])
+        record = ledger.record(sid, base, source, base, generator="image-tool",
+                               generator_version="1.0.0", owner="team-ui",
+                               parameters_sha256="a" * 64, sources=["src/a.py"])
+        self.assertEqual(record["record_id"], ledger.validate_candidate(base, source, base, sid)["record_id"])
+        self.assertFalse(ledger.validate_candidate(base, source, source, sid)["passed"])
+        path = f"consistency/generated-artifacts/{record['record_id']}.json"
+        self.s.mutate(path, lambda item: {**item, "sources": {"src/a.py": "b" * 64}})
+        self.assertFalse(ledger.validate_candidate(base, source, base, sid)["passed"])
+
+    def test_binary_overwrite_requires_verified_prior_checkpoint(self):
+        sid = create_session(self.s, "CODEX", project="P")["session_id"]
+        (self.repo / "image.bin").write_bytes(b"image\x00v1\xff")
+        self.git("add", "image.bin"); self.git("commit", "-qm", "first binary")
+        base = self.git("rev-parse", "HEAD")
+        (self.repo / "image.bin").write_bytes(b"image\x00v2\xff")
+        self.git("add", "image.bin"); self.git("commit", "-qm", "modify binary")
+        source = self.git("rev-parse", "HEAD")
+        with self.assertRaises(ACPError):
+            GeneratedArtifacts(self.s, self.repo).record(
+                sid, base, source, base, generator="image-tool", generator_version="1.0.0",
+                owner="team-ui", parameters_sha256="a" * 64, sources=[])
 
     def test_selective_invalidation_and_policy_epoch(self):
         saved = self.plane.capture(dependencies=["file:src/a.py", "policy:core"])

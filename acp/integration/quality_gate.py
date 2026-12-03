@@ -52,6 +52,14 @@ def execute(s: Storage, entry: dict, *, require_review: bool = True) -> dict:
         dependency_assessment = {"passed": False, "result": "UNVERIFIABLE"}
         checks["dependency_governance"] = False
     try:
+        from acp.consistency.generated_artifacts import GeneratedArtifacts
+        generated_artifacts = GeneratedArtifacts(s, Path(workspace["source_repo"])).validate_candidate(
+            workspace["base_commit"], source_now, target_now, entry["session_id"])
+        checks["binary_provenance"] = generated_artifacts["passed"]
+    except (ACPError, KeyError, OSError, ValueError):
+        generated_artifacts = {"passed": False, "result": "UNVERIFIABLE"}
+        checks["binary_provenance"] = False
+    try:
         from acp.consistency.architecture import evaluate_candidate as architecture_check
         architecture = architecture_check(Path(workspace["source_repo"]),
                                           workspace["base_commit"], source_now, target_now)
@@ -79,6 +87,9 @@ def execute(s: Storage, entry: dict, *, require_review: bool = True) -> dict:
     checks["test_integrity"] = all(x["status"] in ("PASS", "NOT_TEST") for x in integrity_reports)
     checks["review"] = (not configured.get("require_review", require_review)) or (bool(entry.get("review_id")) and
                         Reviews(s).verify(entry["review_id"], source_now)["valid"])
+    checks["binary_review"] = (generated_artifacts["result"] == "NOT_APPLICABLE" or
+                                (bool(entry.get("review_id")) and
+                                 Reviews(s).verify(entry["review_id"], source_now)["valid"]))
     if configured.get("require_leases", True):
         lease_checks = []
         for file in changed:
@@ -144,6 +155,7 @@ def execute(s: Storage, entry: dict, *, require_review: bool = True) -> dict:
     return {"passed": all(checks.values()), "checks": checks, "changed_files": changed,
             "functional_preservation": functional_findings,
             "dependency_assessment": dependency_assessment,
+            "generated_artifacts": generated_artifacts,
             "architecture_fitness": architecture,
             "semantic": semantic_reports, "test_integrity": integrity_reports,
             "source_oid": source_now, "target_oid": target_now, "merge": merge}
